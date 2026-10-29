@@ -9,6 +9,10 @@ authors:
 license: MIT
 repository-code: "https://github.com/gopikrishna911/CUDA_RECIRCULATING_ELECTRON_BEAM_ACCELERATOR"
 version: "1.0.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23760493"
+    description: "Zenodo record: field grids, cavity field, run logs and a snapshot of this repository"
 keywords:
   - beam dynamics
   - CUDA

@@ -1,6 +1,6 @@
 # Data on Zenodo
 
-These files are too large for GitHub. Download them from the Zenodo record cited in the article and place them
+These files are too large for GitHub. Download them from Zenodo (https://doi.org/10.5281/zenodo.23760493) and place them
 in the repository root, next to `recirc_tracker`.
 
 | File | Content |

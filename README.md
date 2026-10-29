@@ -8,7 +8,7 @@ about 9.7 MeV at the output.
 
 This repository holds the tracker source, the field models of the recirculation magnets, every run script and
 the run summaries behind the article listed under [Citation](#citation). The large field grids, the cavity
-eigenmode field and the run logs are on Zenodo; `data/README.md` lists them with their checksums.
+eigenmode field and the run logs are on Zenodo (https://doi.org/10.5281/zenodo.23760493); `data/README.md` lists them with their checksums.
 
 The cavity field is computed with the eigenmode solver
 [CUDA_FDFD_HWR](https://github.com/gopikrishna911/CUDA_FDFD_HWR) (Computer Physics Communications, 2026).
