@@ -1,0 +1,7 @@
+[run] phi=251.5  ... 1162 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=251.5                         90.45%        82.10%        78.65%        77.82%        77.73%        77.64%        77.63%        77.13%        77.13%        76.60%      9690.0   -6.05  1.49
+
+  written: scan_sleevefg_summary.csv

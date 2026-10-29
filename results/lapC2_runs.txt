@@ -1,0 +1,205 @@
+[run] phi=250.5  ... 2216 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=250.5                         89.28%        82.15%        79.84%        78.47%        78.16%        77.51%        77.45%        76.54%        76.43%        75.68%      9682.3   -5.37  1.49
+
+  written: scan_xcross1g_summary.csv
+[run] phi=250.5  ... 2456 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=250.5                         84.96%        72.70%        66.41%        63.13%        60.52%        59.38%        57.76%        56.13%        54.72%        53.08%      9666.1   -4.71  1.49
+
+  written: scan_xitg1_summary.csv
+[run] phi=250.5  ... 2477 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=250.5                         86.17%        75.65%        70.67%        67.69%        66.26%        65.22%        64.77%        63.14%        62.04%        60.54%      9675.7   -4.93  1.49
+
+  written: scan_xitg2_summary.csv
+[run] phi=250.5  ... 2442 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=250.5                         85.84%        74.84%        69.49%        66.40%        64.67%        63.57%        62.86%        61.21%        59.99%        58.46%      9673.3   -4.86  1.49
+
+  written: scan_xitg3_summary.csv
+[run] phi=250.5  ... 2445 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=250.5                         85.92%        75.08%        69.80%        66.77%        65.05%        64.01%        63.34%        61.68%        60.48%        58.94%      9673.7   -4.89  1.49
+
+  written: scan_xitg4_summary.csv
+[run] xnsrc=20000  ... 3281 s
+[run] xnsrc=5000  ... 2433 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  xnsrc=5000                        85.92%        75.10%        69.81%        66.81%        65.10%        64.07%        63.41%        61.77%        60.56%        59.02%      9674.0   -4.89  1.49
+  xnsrc=20000                       85.90%        75.07%        69.78%        66.76%        65.05%        64.01%        63.34%        61.71%        60.50%        58.96%      9673.8   -4.88  1.49
+
+  written: scan_xitg5_summary.csv
+[run] phi=248.5  ... 2420 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         82.63%        72.06%        67.09%        64.36%        62.84%        61.94%        61.25%        59.74%        58.57%        57.04%      9673.0   -4.51  1.49
+
+  written: scan_x248ga_summary.csv
+[run] phi=248.5  ... 2415 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         83.02%        72.78%        68.29%        65.76%        64.46%        63.65%        63.28%        61.91%        60.94%        59.58%      9680.1   -4.59  1.49
+
+  written: scan_x248gb_summary.csv
+[run] phi=248.5  ... 2425 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         82.90%        72.57%        68.01%        65.44%        64.12%        63.26%        62.85%        61.46%        60.49%        59.11%      9679.9   -4.57  1.49
+
+  written: scan_x248gc_summary.csv
+[run] phi=248.5  ... 2432 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         82.94%        72.61%        68.04%        65.48%        64.16%        63.33%        62.93%        61.57%        60.58%        59.21%      9680.0   -4.57  1.49
+
+  written: scan_x248gd_summary.csv
+[run] phi=252.5  ... 2438 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=252.5                         88.77%        77.26%        71.51%        68.26%        66.47%        65.38%        64.92%        63.15%        62.02%        60.58%      9676.9   -5.29  1.49
+
+  written: scan_x252ga_summary.csv
+[run] phi=252.5  ... 2282 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=252.5                         88.47%        76.61%        70.33%        66.80%        64.63%        63.33%        62.32%        60.40%        59.04%        57.40%      9667.9   -5.21  1.49
+
+  written: scan_x252gb_summary.csv
+[run] phi=252.5  ... 2193 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=252.5                         88.58%        76.84%        70.68%        67.21%        65.10%        63.85%        62.96%        61.08%        59.74%        58.14%      9669.0   -5.23  1.49
+
+  written: scan_x252gc_summary.csv
+[run] phi=246.5  ... 2043 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=246.5                         79.20%        68.90%        64.64%        62.21%        61.19%        60.47%        60.06%        58.78%        57.94%        56.70%      9680.8   -4.22  1.49
+
+  written: scan_x246ga_summary.csv
+[run] phi=246.5  ... 2141 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=246.5                         79.66%        69.85%        66.05%        63.89%        62.97%        62.37%        62.15%        61.08%        60.43%        59.30%      9687.4   -4.31  1.49
+
+  written: scan_x246gb_summary.csv
+[run] phi=246.5  ... 2095 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=246.5                         79.48%        69.46%        65.56%        63.35%        62.41%        61.78%        61.53%        60.42%        59.79%        58.65%      9687.3   -4.28  1.49
+
+  written: scan_x246gc_summary.csv
+[run] phi=244.5  ... 2029 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=244.5                         75.50%        65.54%        61.91%        59.84%        59.19%        58.64%        58.39%        57.47%        56.99%        56.03%      9689.6   -3.99  1.49
+
+  written: scan_x244ga_summary.csv
+[run] phi=244.5  ... 2034 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=244.5                         75.98%        66.41%        63.22%        61.35%        60.75%        60.26%        60.12%        59.32%        58.94%        58.05%      9694.6   -4.08  1.49
+
+  written: scan_x244gb_summary.csv
+[run] phi=244.5  ... 2029 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=244.5                         75.85%        66.20%        62.91%        61.00%        60.36%        59.89%        59.72%        58.92%        58.54%        57.62%      9694.8   -4.06  1.49
+
+  written: scan_x244gc_summary.csv
+[run] phi=254.5  ... 2205 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=254.5                         91.16%        78.65%        72.22%        68.69%        66.96%        65.81%        65.47%        63.66%        62.71%        61.36%      9678.8   -5.69  1.49
+
+  written: scan_xhg1_summary.csv
+[run] phi=254.5  ... 2193 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=254.5                         90.63%        77.55%        70.32%        66.27%        63.67%        62.09%        60.70%        58.49%        56.96%        55.20%      9661.7   -5.54  1.49
+
+  written: scan_xhg2_summary.csv
+[run] phi=254.5  ... 2194 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=254.5                         90.85%        78.14%        71.16%        67.16%        64.83%        63.31%        62.21%        60.06%        58.58%        56.84%      9664.8   -5.59  1.49
+
+  written: scan_xhg3_summary.csv
+[run] phi=254.5  ... 2200 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=254.5                         90.77%        78.00%        70.95%        66.95%        64.54%        63.01%        61.80%        59.64%        58.14%        56.38%      9663.7   -5.58  1.49
+
+  written: scan_xhg4_summary.csv
+[run] phi=244.5  ... 2036 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=244.5                         75.06%        64.93%        60.70%        58.00%        56.82%        55.92%        55.41%        54.06%        53.22%        52.07%      9678.9   -3.81  1.49
+
+  written: scan_t2pg2445a_summary.csv
+[run] phi=244.5  ... 2154 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=244.5                         76.29%        67.18%        63.64%        61.32%        60.17%        59.38%        59.05%        57.69%        56.71%        55.38%      9686.5   -4.03  1.49
+
+  written: scan_t2pg2445b_summary.csv
+[run] phi=244.5  ... 2045 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=244.5                         75.96%        66.54%        62.85%        60.41%        59.29%        58.46%        58.11%        56.71%        55.83%        54.50%      9686.6   -3.97  1.49
+
+  written: scan_t2pg2445c_summary.csv
+[run] phi=252.5  ... 2247 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=252.5                         88.97%        77.16%        72.05%        69.75%        68.56%        67.80%        67.48%        65.96%        64.86%        63.50%      9685.6   -5.52  1.49
+
+  written: scan_t2pg2525a_summary.csv
+[run] phi=252.5  ... 2213 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=252.5                         88.31%        76.09%        70.23%        67.37%        65.87%        65.01%        64.51%        63.09%        62.04%        60.64%      9677.7   -5.37  1.49
+
+  written: scan_t2pg2525b_summary.csv
+[run] phi=252.5  ... 2201 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=252.5                         88.46%        76.51%        70.83%        68.10%        66.65%        65.85%        65.42%        64.01%        62.92%        61.45%      9678.0   -5.41  1.49
+
+  written: scan_t2pg2525c_summary.csv

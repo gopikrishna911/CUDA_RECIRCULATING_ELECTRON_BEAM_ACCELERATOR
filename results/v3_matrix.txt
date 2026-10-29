@@ -1,0 +1,88 @@
+Part A -- synthetic half-plane magnets, straight pole face, logistic fringe (FINT*2g = lambda)
+
+ M1-like: rho 97.2 mm, bend 190 deg, edge 5.0 deg, lambda 1.0 mm, KE 956 keV | bscale 1.00000, ref bend 189.994 deg, drifts 107.4 / 112.0 mm, psi 0.596 deg
+  tracker transport (central differences, 0.1 mm / 0.1 mrad):
+    y      -0.99997    -0.23624    +0.00000    +0.00000   | D   -0.19299
+    y'     +0.00011    -0.99963    +0.00000    +0.00000   | D   -0.00088
+    z      +0.00000    +0.00000    +0.58953    +0.46920   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.38261    +0.59616   | D   +0.00000
+  analytic, hard edge + first-order fringe correction:
+    y      -1.00000    -0.23629    +0.00000    +0.00000   | D   -0.19292
+    y'     -0.00000    -1.00000    +0.00000    +0.00000   | D   -0.00000
+    z      +0.00000    +0.00000    +0.58979    +0.46908   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.38227    +0.59616   | D   +0.00000
+    max |tracker - analytic| = 3.70e-04 with the fringe correction, 1.56e-01 without | vertical 1/f: tracker +1.3826, analytic +1.3823 m^-1 | symplectic error 3.7e-04
+    half the Boris step changes the matrix by at most 1.2e-03
+    independent RK4 (0.05 ps): max |RK4 - tracker| = 7.2e-04, max |RK4 - analytic| = 8.2e-04, dispersion -0.19289 / -0.00003
+
+ M1-like: rho 97.2 mm, bend 190 deg, edge 5.0 deg, lambda 2.0 mm, KE 956 keV | bscale 0.99999, ref bend 189.988 deg, drifts 107.4 / 116.6 mm, psi 1.192 deg
+  tracker transport (central differences, 0.1 mm / 0.1 mrad):
+    y      -0.99995    -0.24082    +0.00000    +0.00000   | D   -0.19282
+    y'     +0.00037    -1.00002    +0.00000    +0.00000   | D   -0.00026
+    z      +0.00000    +0.00000    +0.63654    +0.48196   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.21944    +0.64785   | D   +0.00000
+  analytic, hard edge + first-order fringe correction:
+    y      -1.00000    -0.24084    +0.00000    +0.00000   | D   -0.19292
+    y'     -0.00000    -1.00000    +0.00000    +0.00000   | D   -0.00000
+    z      +0.00000    +0.00000    +0.63730    +0.48161   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.21829    +0.64846   | D   +0.00000
+    max |tracker - analytic| = 1.15e-03 with the fringe correction, 3.20e-01 without | vertical 1/f: tracker +1.2194, analytic +1.2183 m^-1 | symplectic error 9.8e-05
+    half the Boris step changes the matrix by at most 2.6e-04
+    independent RK4 (0.05 ps): max |RK4 - tracker| = 2.1e-04, max |RK4 - analytic| = 1.2e-03, dispersion -0.19279 / -0.00002
+
+ M3-M9-like: rho 170.5 mm, bend 198 deg, edge 9.0 deg, lambda 1.0 mm, KE 4823 keV | bscale 1.00000, ref bend 197.998 deg, drifts 73.5 / 79.0 mm, psi 0.349 deg
+  tracker transport (central differences, 0.1 mm / 0.1 mrad):
+    y      -0.99983    -0.20513    +0.00000    +0.00000   | D   -0.33265
+    y'     +0.00136    -0.99960    +0.00000    +0.00000   | D   -0.00012
+    z      +0.00000    +0.00000    +0.37010    +0.65395   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.31557    +0.37743   | D   +0.00000
+  analytic, hard edge + first-order fringe correction:
+    y      -1.00000    -0.20519    +0.00000    +0.00000   | D   -0.33266
+    y'     -0.00000    -1.00000    +0.00000    +0.00000   | D   -0.00000
+    z      +0.00000    +0.00000    +0.37026    +0.65388   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.31557    +0.37750   | D   +0.00000
+    max |tracker - analytic| = 1.36e-03 with the fringe correction, 3.39e-02 without | vertical 1/f: tracker +1.3156, analytic +1.3156 m^-1 | symplectic error 2.9e-04
+    half the Boris step changes the matrix by at most 6.2e-05
+    independent RK4 (0.05 ps): max |RK4 - tracker| = 1.0e-04, max |RK4 - analytic| = 1.3e-03, dispersion -0.33264 / -0.00000
+
+ M3-M9-like: rho 170.5 mm, bend 198 deg, edge 9.0 deg, lambda 2.0 mm, KE 4823 keV | bscale 0.99999, ref bend 197.997 deg, drifts 73.5 / 84.4 mm, psi 0.697 deg
+  tracker transport (central differences, 0.1 mm / 0.1 mrad):
+    y      -0.99982    -0.21053    +0.00000    +0.00000   | D   -0.33258
+    y'     +0.00131    -0.99996    +0.00000    +0.00000   | D   +0.00000
+    z      +0.00000    +0.00000    +0.38719    +0.65975   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.28030    +0.40116   | D   +0.00000
+  analytic, hard edge + first-order fringe correction:
+    y      -1.00000    -0.21055    +0.00000    +0.00000   | D   -0.33266
+    y'     -0.00000    -1.00000    +0.00000    +0.00000   | D   -0.00000
+    z      +0.00000    +0.00000    +0.38768    +0.65952   | D   +0.00000
+    z'     +0.00000    +0.00000    -1.28020    +0.40159   | D   +0.00000
+    max |tracker - analytic| = 1.31e-03 with the fringe correction, 6.91e-02 without | vertical 1/f: tracker +1.2803, analytic +1.2802 m^-1 | symplectic error 5.8e-05
+    half the Boris step changes the matrix by at most 5.7e-05
+    independent RK4 (0.05 ps): max |RK4 - tracker| = 4.4e-05, max |RK4 - analytic| = 1.4e-03, dispersion -0.33258 / +0.00000
+Part B -- real maps at the saved settings of nominal.mfz | field after the trim: M2 +0.600 %, M3-M9 +0.500 %
+  (production runs with edge=0, so the tracker adds no thin-lens edge kick: the map is the whole magnet)
+
+  mag  KE[keV]  bscale  bend[deg] transit[ns] |  R11     R12     R21     R22  |  R33     R34     R43     R44  |  D[m]    D'    | sympl.  | max|RK4-tracker|
+  M1    956.2  1.01336  189.915    2.0377   | -0.981 -0.2673  +0.026 -1.013 | +1.243 +0.6109  +0.301 +0.953 | -0.197 -0.0842 | 7.1e-04 | 1.5e-04
+  M2   1920.4  1.13111  197.965    2.4641   | -0.956 -0.1943  +0.316 -0.982 | +0.772 +0.7175  -0.645 +0.696 | -0.312 +0.0172 | 3.0e-04 | 3.8e-05
+  M3   2885.3  1.57959  197.968    2.5375   | -0.962 -0.2190  +0.246 -0.983 | +0.731 +0.7384  -0.699 +0.663 | -0.317 +0.0087 | 1.1e-04 | 2.6e-05
+  M4   3850.3  2.02711  197.947    2.5720   | -0.962 -0.2298  +0.238 -0.983 | +0.728 +0.7489  -0.700 +0.654 | -0.318 +0.0047 | 2.2e-04 | 3.4e-05
+  M5   4815.3  2.47534  197.933    2.5874   | -0.962 -0.2347  +0.232 -0.983 | +0.727 +0.7536  -0.702 +0.649 | -0.319 +0.0026 | 1.8e-04 | 3.2e-05
+  M6   5779.9  2.92348  197.924    2.5959   | -0.962 -0.2375  +0.228 -0.984 | +0.726 +0.7563  -0.703 +0.646 | -0.320 +0.0013 | 2.0e-04 | 3.3e-05
+  M7   6745.6  3.37212  197.918    2.6011   | -0.962 -0.2392  +0.226 -0.984 | +0.726 +0.7579  -0.703 +0.644 | -0.320 +0.0003 | 2.9e-04 | 4.6e-05
+  M8   7712.2  3.82094  197.913    2.6052   | -0.962 -0.2405  +0.224 -0.984 | +0.726 +0.7592  -0.704 +0.642 | -0.320 -0.0003 | 2.2e-04 | 3.6e-05
+  M9   8678.1  4.26974  197.910    2.6076   | -0.962 -0.2413  +0.223 -0.984 | +0.725 +0.7599  -0.704 +0.641 | -0.320 -0.0007 | 2.3e-04 | 2.7e-05
+
+  Reference orbit against the design arc, which the map placement puts on the sleeve axis
+  (radial distance, + = outside; mm). With a field error, the orbit the particles follow after the trim,
+  and its offset and angle at the exit plane relative to the trimmed reference.
+  mag | at trim: entrance  mid-arc   exit | with the error: entrance  mid-arc   exit | exit y [mm]  y' [mrad]
+  M1  |           -0.75    -0.56   +4.29 |                   (no error)
+  M2  |           -0.44    -0.69   +4.45 |                  -0.45    -1.84   +2.54 |    +1.881     -0.017
+  M3  |           -0.41    -0.54   +3.74 |                  -0.41    -1.50   +2.13 |    +1.589     +0.024
+  M4  |           -0.43    -0.56   +3.87 |                  -0.44    -1.53   +2.25 |    +1.598     +0.043
+  M5  |           -0.45    -0.58   +3.95 |                  -0.45    -1.55   +2.33 |    +1.603     +0.054
+  M6  |           -0.46    -0.59   +4.01 |                  -0.47    -1.56   +2.39 |    +1.605     +0.061
+  M7  |           -0.47    -0.59   +4.04 |                  -0.47    -1.57   +2.42 |    +1.607     +0.065
+  M8  |           -0.48    -0.60   +4.07 |                  -0.48    -1.57   +2.45 |    +1.608     +0.069
+  M9  |           -0.48    -0.60   +4.09 |                  -0.48    -1.57   +2.47 |    +1.609     +0.071

@@ -1,0 +1,62 @@
+m3g_e9_0x.mag: grid 416x431x81, d = 1.0 mm | orbit rho = 170.5 mm, theta = 198.0 deg, centre (0, rho) | dBz/dn by +-1.0 mm
+B0 = 418.3 G on the orbit (central half of the arc; rms variation 0.02 %, range 0.9996..1.0003)
+path: approach 65.8 mm, arc 589.2 mm, exit 65.7 mm | b at the ends +0.0088, +0.0087
+
+1. Fringe-field integral  I = int B(B0-B)/B0^2 ds = FINT*2g
+   edge       to mid-arc   at EFB+10 / +20 / +40 mm   quoted I [mm]              before the field minimum [mm]   EFB from the hard edge [mm]
+   entrance      8.60       6.38 /   7.66 /   8.42       7.66 (EFB+20, drifting)            0.07                          -1.86
+   exit          8.61       6.39 /   7.66 /   8.42       7.66 (EFB+20, drifting)            0.06                          -1.85
+   (quoted at EFB+20 mm when mid-arc differs from it by more than 5 %; EFB: + = inside the magnet, - = out in the drift)
+
+2. On-orbit local edge angle (EFB depth on paths at +-2 mm; + focuses vertically)
+   edge       EFB at -du / +du [mm]    eps_loc [deg]   psi at eps_loc [deg]
+   entrance      -1.54 /   -2.14            8.52             2.66
+   exit          -1.53 /   -2.13            8.53             2.66
+
+3. Body field index on the orbit  n = (rho/B0) dBz/dn_in   (n > 0 focuses vertically)
+   arc [deg]   Bz [G]     b        n
+        0      240.7   0.5754   +0.727
+       10      406.1   0.9709   -0.040
+       20      417.4   0.9978   -0.025
+       30      417.9   0.9992   -0.021
+       40      418.0   0.9994   -0.023
+       50      418.1   0.9996   -0.023
+       60      418.4   1.0002   -0.023
+       70      418.4   1.0002   -0.023
+       80      418.3   1.0000   -0.023
+       90      418.3   1.0001   -0.023
+      100      418.3   0.9999   -0.023
+      110      418.3   1.0001   -0.023
+      120      418.3   1.0001   -0.023
+      130      418.3   0.9999   -0.023
+      140      418.2   0.9998   -0.023
+      150      418.1   0.9996   -0.023
+      160      418.1   0.9995   -0.022
+      170      417.9   0.9992   -0.021
+      180      416.9   0.9967   -0.028
+      190      396.1   0.9470   -0.029
+   central half of the arc: n_bar = -0.023 (range -0.023..-0.023) | theta_body (EFB to EFB) = 199.2 deg
+
+4. Vertical budget in 1/f [m^-1], rho = 170.5 mm
+   hard edge, 2 x 8.27 deg             1.705
+   hard edge, 2 x 2.0 deg (optimum)     0.410
+   gap to explain                    1.295
+   on-orbit edge angle              -0.053
+   FINT at the on-orbit angle        0.553
+   body index (-n_bar theta/rho)     0.465
+   sum of the three                  0.965  = 74 % of the gap (residual +0.331)
+   net 1/f of the real M1 from these terms  0.740, a hard edge of 2 x 3.61 deg (optimum 2.0 deg)
+
+5. Local edge angle across the aperture (EFB on the path at u, angle from paths at u +- 2 mm; u > 0 toward the bend centre)
+   u [mm]    EFB from the hard edge [mm]     eps_loc [deg]
+             entrance      exit              entrance   exit
+    -15.0       +1.32      +1.33              15.01    15.00
+    -10.0       +0.06      +0.08              13.09    13.09
+     -5.0       -1.00      -0.99              10.94    10.94
+     +0.0       -1.86      -1.85               8.52     8.53
+     +5.0       -2.50      -2.49               5.95     5.96
+    +10.0       -2.91      -2.90               3.39     3.40
+    +15.0       -3.10      -3.09               1.07     1.07
+   written: m3g_e9_0x_edge_offsets.csv
+
+profile along the orbit: m3g_e9_0x_orbit.csv

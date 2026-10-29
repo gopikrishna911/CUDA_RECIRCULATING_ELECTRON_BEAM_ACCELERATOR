@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below and this software."
+title: "CUDA_RECIRCULATING_ELECTRON_BEAM_ACCELERATOR: GPU start-to-end tracking of a multi-pass recirculating electron accelerator"
+type: software
+authors:
+  - given-names: Gopi
+    family-names: Krishna
+    affiliation: "Department of Physics, Indian Institute of Technology Roorkee"
+license: MIT
+repository-code: "https://github.com/gopikrishna911/CUDA_RECIRCULATING_ELECTRON_BEAM_ACCELERATOR"
+version: "1.0.0"
+keywords:
+  - beam dynamics
+  - CUDA
+  - recirculating electron accelerator
+  - space charge
+  - field maps
+preferred-citation:
+  type: article
+  title: "Start-to-end beam dynamics of a ten-pass Rhodotron with realistic recirculation-magnet fields and interpass bunch interactions"
+  authors:
+    - given-names: Gopi
+      family-names: Krishna
+    - given-names: Puneet
+      family-names: Jain
+    - given-names: Asavari
+      family-names: Dhavale
+  journal: "Physical Review Accelerators and Beams"
+  status: submitted

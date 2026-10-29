@@ -1,0 +1,7 @@
+[run] map3r=0  ... 1130 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  map3r=0                           89.28%        82.57%        79.83%        75.12%        71.68%        67.97%        57.66%        51.29%        45.30%        38.83%      9635.3   -5.49  1.49
+
+  written: scan_M2acstg_summary.csv

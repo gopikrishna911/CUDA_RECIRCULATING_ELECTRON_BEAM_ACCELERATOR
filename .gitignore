@@ -1,0 +1,17 @@
+# binaries
+recirc_tracker
+recirc_tracker_*
+v2_poisson
+v3_magnet_matrix
+beam_path
+*.o
+# large field data and run output (on Zenodo, see data/README.md)
+*.mag
+*.bin
+!aperture_fields.bin
+*.log
+# local backups and caches
+constants.h.orig
+*.bak*
+__pycache__/
+.ipynb_checkpoints/

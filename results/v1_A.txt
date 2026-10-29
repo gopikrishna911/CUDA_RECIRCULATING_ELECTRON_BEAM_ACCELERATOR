@@ -1,0 +1,8 @@
+[cavity] cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin: v5, grid 88x256x84, a=0.3333 b_outer=1.0500 b_cav=1.0000 L=1.3950 m, f=107.4130 MHz, E_scale=1.5000e+06
+[holes] aperture_fields.bin: tables 801x101, s -100..100 mm, wall 3.0 mm, faces a=0.3333 b_cav=1.0000
+
+Part A -- [P] self-test: 1551 particles, one per 1 ps from the gun at x=-0.5 m, 50 keV, no solenoid, no space charge | phi0=5.323369 rad | exit plane x_rel=+1.0030 m
+  axis dt=0.200 ps: exit 1551/1551  E=959.96 keV (gain 909.96, V_tot 1098.6 keV, TTF 0.8283)  rms 14.88 keV  range 920.1..977.3  [172 s]
+  axis dt=0.100 ps: exit 1551/1551  E=959.96 keV (gain 909.96, V_tot 1098.6 keV, TTF 0.8283)  rms 14.88 keV  range 920.1..977.2  [347 s]
+  disk dt=0.200 ps: exit 1551/1551  E=959.99 keV (gain 909.99, V_tot 1098.6 keV, TTF 0.8283)  rms 14.88 keV  range 920.1..977.3  [176 s]
+  compare with the [P] line of a crossing-off log (the tracker's gun spot is the 6 mm disk).

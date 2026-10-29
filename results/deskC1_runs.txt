@@ -1,0 +1,43 @@
+[run] ninj=62  ... 3041 s
+[run] ninj=125  ... 3159 s
+[run] ninj=250  ... 3278 s
+[run] ninj=500  ... 3534 s
+[run] ninj=1000  ... 4052 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  ninj=1000                         89.34%        82.21%        79.87%        78.36%        78.03%        77.27%        77.21%        76.16%        76.05%        75.29%      9682.4   -5.37  1.49
+  ninj=250                          89.28%        82.15%        79.83%        78.34%        78.01%        77.23%        77.17%        76.13%        76.02%        75.26%      9682.4   -5.37  1.49
+  ninj=500                          89.38%        82.21%        79.86%        78.34%        78.01%        77.24%        77.18%        76.12%        76.02%        75.25%      9682.5   -5.37  1.49
+  ninj=62                           89.37%        82.15%        79.87%        78.30%        77.98%        77.22%        77.16%        76.07%        75.95%        75.20%      9682.4   -5.38  1.49
+  ninj=125                          89.29%        82.10%        79.76%        78.24%        77.90%        77.15%        77.09%        76.03%        75.94%        75.16%      9682.5   -5.38  1.49
+
+  written: scan_N1g_summary.csv
+[run] solve=8  ... 2054 s
+[run] solve=32  ... 721 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  solve=32                          89.63%        82.73%        80.50%        79.19%        78.89%        78.23%        78.18%        77.24%        77.14%        76.34%      9681.6   -5.37  1.49
+  solve=8                           89.13%        81.87%        79.52%        78.13%        77.82%        77.16%        77.11%        76.21%        76.11%        75.38%      9682.7   -5.37  1.49
+
+  written: scan_N3g_summary.csv
+[run]   ... 2076 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+                                    89.23%        82.07%        79.75%        78.39%        78.08%        77.43%        77.37%        76.47%        76.36%        75.61%      9682.3   -5.37  1.49
+
+  written: scan_N4dy1cg_summary.csv
+[run]   ... 945 s
+   *** no summary in scan_M1hardg__.log -- check it
+[run] edge=0  ... 933 s
+   *** no summary in scan_M1hardEg__edge=0.log -- check it
+[run] edge=1  ... 934 s
+   *** no summary in scan_M1hardEg__edge=1.log -- check it
+[run] edge=2  ... 934 s
+   *** no summary in scan_M1hardEg__edge=2.log -- check it
+[run] edge=3  ... 935 s
+   *** no summary in scan_M1hardEg__edge=3.log -- check it
+[run] edge=4  ... 934 s
+   *** no summary in scan_M1hardEg__edge=4.log -- check it

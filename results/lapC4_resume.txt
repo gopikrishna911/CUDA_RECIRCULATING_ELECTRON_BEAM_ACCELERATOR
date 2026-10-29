@@ -1,0 +1,14 @@
+[run] phi=248.5  ... 2034 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         84.59%        69.33%        63.72%        60.39%        59.06%        58.63%        58.37%        57.54%        57.07%        56.12%      9691.8   -5.42  1.49
+
+  written: scan_i3e20gb_summary.csv
+[run] phi=248.5  ... 2031 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         84.56%        69.29%        63.65%        60.31%        58.97%        58.54%        58.26%        57.40%        56.92%        55.98%      9691.6   -5.42  1.49
+
+  written: scan_i3e20gc_summary.csv

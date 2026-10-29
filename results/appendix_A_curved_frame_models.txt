@@ -1,0 +1,96 @@
+APPENDIX A. CURVED-FRAME FIELD MODELS
+
+Frame. Each magnet family is described in the Frenet frame of its design
+orbit: a straight line from the cavity wall to the entrance pole face, a
+circular arc of radius rho_b through the bend angle theta_b, and a straight
+line from the exit face to the cavity wall (Table A1). The arc is tangent to
+the two radial lines from the cavity axis that bound it, so each pole face
+sits at rho_b / tan(half-step) from the axis. The coordinates are
+the arc length s (s = 0 at the entrance face), the horizontal outward normal
+u and the vertical v, with transverse polar coordinates u = r cos(phi),
+v = r sin(phi). The curvature is
+    kappa(s) = (1/(2 rho_b)) [tanh(s/w) - tanh((s - l)/w)],  l = rho_b theta_b,  w = 3 mm,
+and the metric factor is h = 1 + kappa(s) u.
+
+Functional form. In the beam region the field derives from a scalar
+potential, B = -grad(Phi): B_u = -d_u Phi, B_v = -d_v Phi, B_s = -h^-1 d_s Phi,
+with Phi harmonic in the curved frame,
+    d_u^2 Phi + (kappa/h) d_u Phi + d_v^2 Phi + h^-1 d_s(h^-1 d_s Phi) = 0.
+We write Phi = Phi_0 + dPhi. The straight-frame part is a
+generalized-gradient expansion on a periodic interval of length L starting
+at s_0,
+    Phi_0 = Re sum_{m=1..7} sum_{|k|<=k_max} C_mk g_mk(r) exp[i(m phi + k(s - s_0))],
+    g_mk(r) = I_m(|k| r)/I_m(|k| R)  (k != 0),   (r/R)^m  (k = 0),
+with k = 2 pi n/L and k_max = 0.8 mm^-1. The coefficients follow from the
+radial field on the cylinder r = R: C_mk = -2 F_mk / g'_mk(R), where F_mk are
+the discrete Fourier coefficients of B_r(R, phi, s). The curvature
+correction solves the straight-frame Laplace equation with the curvature
+terms as a source,
+    nabla_0^2 dPhi = -[(kappa/h) d_u Phi + (h^-2 - 1) d_s^2 Phi - (kappa' u/h^3) d_s Phi],
+    d_r dPhi(R) = 0,
+so that B_r on the cylinder is unchanged. It is solved mode by mode
+(|m| <= 8, |k| <= k_max) with second-order differences on 40 radial nodes,
+r_j = (j + 1/2) R/40, and iterated four times, to a change below 3e-5 of
+max|Phi_0|. The field is curl-free by construction; div B vanishes to the
+discretization error of the radial grid.
+
+Input data and fitted parameters. B_r(R, phi, s) is sampled at R = 20 mm,
+on 1024 points in s and 32 in phi, from the fine-mesh CST solution (2 mm
+grid, with 1 mm exports in both fringes). For M2 and M3-M9 the in-plane
+field is first rebuilt from B_z by integration in v (curl correction), and
+the exported z = 0 slice of B_z is replaced by its even-quartic
+extrapolation from z = 2, 4, 6 mm. For M1 the in-plane field is rebuilt in
+the body and taken from the 1 mm exports, which are curl-consistent to 4 %,
+in the fringes. The parameters are the C_mk (Table A1). They reproduce the
+boundary data exactly within the band limits: longitudinal structure
+longer than 2 pi/k_max = 7.9 mm and azimuthal harmonics up to m = 7.
+
+In the body of M2 and M3-M9 the CST field is not harmonic toward the
+aperture edge: its quadrupole harmonic b2/r falls by about 30 % between
+r = 4 and 20 mm, where a harmonic field keeps it constant. There the
+boundary data are replaced, from 80 mm inside each face (blended over
+80-120 mm, keeping the map's dipole component along the arc), by an exactly
+harmonic body field, axisymmetric about the bend axis, whose midplane
+profile f(u) = B_z(u, 0) = sum_{n=0..6} c_n u^n is fitted to the map within
+r <= 8 mm:
+    B_z = sum_j (-1)^j v^(2j)/(2j)!     L^j f,
+    B_u = sum_j (-1)^j v^(2j+1)/(2j+1)! (L^j f)',     L = d_u^2 + kappa (1 + kappa u)^-1 d_u.
+For M1, whose tails depend on the field near the aperture edge, the body
+boundary data are taken from the map.
+
+Representation. Phi is stored on a 40 x 32 x 1024 grid in (r, phi, s). The
+field is evaluated with spectral derivatives in phi (resampled to 64
+azimuths) and s, second-order differences in r, and trilinear
+interpolation. Inside the innermost radial node (r < 0.25 mm) it is
+interpolated linearly through the axis.
+
+Range of validity. r <= 20 mm from the design orbit (the 25 mm sleeve bore
+leaves 5 mm); s between the cavity walls (the periodic interval extends
+at least 58 mm beyond each wall); the reference excitation of Table A1. The other
+magnets of a family follow by scaling B with B_0, which neglects the
+dependence of the field shape on yoke permeability. The rms residual
+against the curl-corrected CST map on the tracker's grid (1 mm for M1 and
+M3-M9, 2 mm for M2), over s and phi, is (1.6-2.7) x 1e-4 B_0 within 2 mm of
+the orbit, (3.0-8.3) x 1e-4 B_0 at 10 mm, and (8.5-19) x 1e-4 B_0 at 18 mm,
+M1 being the largest. For M2, most of the fringe residual at large r is the
+interpolation error of its 2 mm map: against the 1 mm fringe exports it is
+0.9 x 1e-4 at 2 mm and 6.9 x 1e-4 at 18 mm. For M1 the fringe residual at
+large r (3.2 x 1e-3 at 18 mm) is the model's own band-limit truncation.
+
+Table A1. Model parameters.
+                                  M1               M2               M3-M9
+rho_b [mm]                        97.2             167.7            170.5
+theta_b [deg]                     190              198              198
+arc length l [mm]                 322.3            579.5            589.2
+pole face from cavity axis [mm]   1111.0           1058.8           1076.5
+  (= rho_b / tan(half-step); half-step 5, 9, 9 deg; cavity wall at r = 1.000 m)
+sleeve far end from face [mm]     111.0            58.5             75.0
+  (end of the CST model's sleeve; ends of the map/model comparison interval)
+interval s_0 .. s_0+L [mm]        -171.0 .. 493.3  -118.5 .. 698.0  -135.0 .. 724.2
+grid step in s [mm]               0.649            0.797            0.839
+longitudinal modes (|k|<=0.8/mm)  169              207              219
+coefficients C_mk (complex)       1183             1449             1533
+body fit c_0..c_6                 none             7                7
+body gradient c_1 [G/mm]          -                0.0580           0.0558
+reference B_0 [G]                 461.1            418.1            418.3
+reference excitation NI [A-t]     2209             2007             2007

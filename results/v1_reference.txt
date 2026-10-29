@@ -1,0 +1,7 @@
+[cavity_field] loading 'cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin'
+    E_scale  = 1.5000e+06 V/m
+    phi0     = 5.323369 rad
+[aperture] aperture_fields.bin: hole fields ON | tables 801x101, s -100..100 mm, rho 0..25 mm | hole 20 mm, wall 3.0 mm, pipe 25 mm | faces a=0.3333 m, b_cav=1.0000 m
+[wall] WALL MODE: handoff at r = 1.0030 m (wall 1.0000 + 3.0 mm) | exit plane x=2.4280, staging x=0.4220 | sharp field walls | pipe-side lens applied as a kick at the handoff
+=== SELF-TEST [P]: single on-axis particle from the gun (sc=0, NI=0) ===
+  [P] exit 1551/1551  E=960.0 keV (gain 910.0, V_tot 1098.6 keV, TTF 0.8283) [PASS]

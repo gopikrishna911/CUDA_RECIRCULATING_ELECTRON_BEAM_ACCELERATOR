@@ -1,0 +1,39 @@
+V2 -- space-charge kernels of rhodotron_mumetal.cu | cells 1.000 x 1.000 x 1.000 mm | SOR omega 1.90
+
+V2-1  Manufactured solution  phi = J0(j01 r/R) sin(pi x/Lx),  Lx = 4R,  1 mm cells, SOR omega 1.90
+   R [mm]  cells/R  sweeps | phi: max err   rms err  | E: max err (all nodes)  max err (r < R-2 mm)  rms err | order (phi max, E interior)
+     30.0    30.0      800 | 3.63e-04  1.33e-04  | 4.25e-01               4.89e-04            2.81e-04 |
+     15.0    15.0      600 | 1.43e-03  5.24e-04  | 3.69e-01               2.00e-03            1.11e-03 |  1.98  2.04
+      7.5     7.5      600 | 5.51e-03  2.02e-03  | 3.81e-01               7.15e-03            4.15e-03 |  1.94  1.84
+   errors relative to max|phi| and max|E|. Order: log2 of the error ratio per halving of cells/R (2 = second order).
+
+V2-2  Uniform cylinder against Gauss's law: a = 10 mm, length 400 mm, 1.0 nC of electrons, pipe R = 30 mm, 1011200 macroparticles
+   deposited charge / Q = 1.000000   (SOR 800 sweeps)
+   lattice: 1264 points per slice, equal-area radius 10.0293 mm (used for the field inside)
+   r [mm]   E_r tracker [kV/m]   Gauss [kV/m]   ratio   spread over 8 azimuths
+     1.0          -0.447              -0.447    1.0000   0.0e+00
+     3.0          -1.340              -1.340    1.0000   0.0e+00
+     5.0          -2.234              -2.234    1.0001   0.0e+00
+     7.0          -3.128              -3.127    1.0002   0.0e+00
+     8.5          -3.797              -3.797    1.0000   0.0e+00
+    12.0          -3.743              -3.745    0.9994   0.0e+00
+    15.0          -2.995              -2.996    0.9998   1.4e-08
+    20.0          -2.247              -2.247    1.0000   0.0e+00
+    25.0          -1.797              -1.798    0.9998   1.2e-08
+    28.0          -1.605              -1.605    0.9999   0.0e+00
+   E_x at mid-length: 3.84e-10 V/m on axis, 3.34e-10 V/m at r = 5 mm (zero by symmetry; peak E_r is 4 kV/m)
+   the 1 mm cells around r = a smear the edge of the charge; points within a cell of it are left out.
+
+V2-3  1/gamma^2 on a moving uniform cylinder: a = 5.0 mm, flat top 200 mm, 1.0 nC, pipe R = 30 mm
+   exact = boosted rest-frame field (bunch gamma times longer at rest); tracker = lab field at rest / gamma^2
+   ramp [mm]  gamma | E_perp exact/tracker: mid-bunch  end of flat top | E_par on axis: peak exact/tracker  potential drop exact/tracker | sweeps lab/rest
+        0      1.10 |                     1.0000      1.0000      |              1.1000               1.0001            | 800 / 800
+        0      2.00 |                     1.0000      1.0000      |              2.0000               1.0002            | 800 / 800
+        0      5.00 |                     1.0000      1.0000      |              5.0000               1.0002            | 800 / 800
+        0     20.00 |                     1.0000      1.0000      |              20.0000               1.0002            | 800 / 800
+       20      1.10 |                     1.0000      1.0094      |              1.0386               1.0001            | 800 / 800
+       20      2.00 |                     1.0000      1.0549      |              1.2462               1.0001            | 800 / 800
+       20      5.00 |                     1.0000      1.0915      |              1.3971               1.0001            | 800 / 800
+       20     20.00 |                     1.0000      1.1102      |              1.4113               1.0001            | 800 / 800
+   1 = the tracker's 1/gamma^2 is exact. E_par is the field a co-moving electron feels on the axis ahead of the
+   bunch centre; the potential drop is its integral from the centre to the far field.

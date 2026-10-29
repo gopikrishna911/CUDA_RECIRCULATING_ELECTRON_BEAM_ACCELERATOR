@@ -1,0 +1,40 @@
+machine final_mx.mfz
+  mag  drift[mm] rho[mm] | sleeve end (machine) [mm] | unshielded [mm] | int Bz dx [G mm] | bend [mrad] | Bz at the wall [G]
+  M2     67.47   169.55 |          -59.14           |       8.33      |       144.09     |     1.812   |    21.95
+  M3     79.55   171.46 |          -75.42           |       4.12      |        46.27     |     0.412   |    12.98
+  M4     84.67   172.27 |          -75.78           |       8.89      |       118.00     |     0.815   |    17.05
+  M5     87.23   172.68 |          -75.96           |      11.27      |       160.64     |     0.906   |    18.89
+  M6     88.63   172.90 |          -76.05           |      12.58      |       185.90     |     0.887   |    19.86
+  M7     89.51   173.04 |          -76.12           |      13.39      |       202.23     |     0.836   |    20.44
+  M8     90.13   173.13 |          -76.16           |      13.97      |       214.13     |     0.781   |    20.85
+  M9     90.48   173.19 |          -76.18           |      14.30      |       220.96     |     0.722   |    21.08
+
+  m2fine_e8_5c.mag along the incoming orbit (map coordinates; sleeve end at x = -58.5 mm)
+    x  -100 mm   Bz    33.28 G   Bx     0.00 G   By     0.00 G
+    x   -95 mm   Bz    34.01 G   Bx     0.00 G   By     0.00 G
+    x   -90 mm   Bz    34.29 G   Bx     0.00 G   By     0.00 G
+    x   -85 mm   Bz    34.02 G   Bx     0.00 G   By     0.00 G
+    x   -80 mm   Bz    32.26 G   Bx     0.00 G   By     0.00 G
+    x   -75 mm   Bz    29.52 G   Bx     0.00 G   By     0.00 G
+    x   -70 mm   Bz    25.31 G   Bx     0.00 G   By     0.00 G
+    x   -65 mm   Bz    20.04 G   Bx     0.00 G   By     0.00 G
+    x   -60 mm   Bz    14.30 G   Bx     0.00 G   By     0.00 G
+    x   -55 mm   Bz     9.30 G   Bx     0.00 G   By     0.00 G
+    x   -50 mm   Bz     5.85 G   Bx     0.00 G   By     0.00 G
+    x   -45 mm   Bz     4.14 G   Bx     0.00 G   By     0.00 G
+    x   -40 mm   Bz     4.21 G   Bx     0.00 G   By     0.00 G
+
+  m3fine_e9_0c.mag along the incoming orbit (map coordinates; sleeve end at x = -75.0 mm)
+    x  -100 mm   Bz    25.66 G   Bx     0.00 G   By     0.00 G
+    x   -95 mm   Bz    24.12 G   Bx     0.00 G   By     0.00 G
+    x   -90 mm   Bz    21.74 G   Bx     0.00 G   By     0.00 G
+    x   -85 mm   Bz    18.01 G   Bx     0.00 G   By     0.00 G
+    x   -80 mm   Bz    13.79 G   Bx     0.00 G   By     0.00 G
+    x   -75 mm   Bz     9.52 G   Bx     0.00 G   By     0.00 G
+    x   -70 mm   Bz     5.93 G   Bx     0.00 G   By     0.00 G
+    x   -65 mm   Bz     3.32 G   Bx     0.00 G   By     0.00 G
+    x   -60 mm   Bz     1.92 G   Bx     0.00 G   By     0.00 G
+    x   -55 mm   Bz     1.24 G   Bx     0.00 G   By     0.00 G
+    x   -50 mm   Bz     1.13 G   Bx     0.00 G   By     0.00 G
+    x   -45 mm   Bz     1.56 G   Bx     0.00 G   By     0.00 G
+    x   -40 mm   Bz     2.78 G   Bx     0.00 G   By     0.00 G

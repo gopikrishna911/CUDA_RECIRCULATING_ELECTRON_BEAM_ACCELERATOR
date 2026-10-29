@@ -1,0 +1,161 @@
+== scan_I1g__phi=250.5.log
+    E_scale  = 1.5000e+06 V/m
+[dbg-in]  mag 0: N=346195 | <y>=0.06 <z>=0.00 mm  <yp>=0.04 <zp>=0.00 mr | y_rms=5.83 z_rms=8.28 mm  yp_rms=3.13 zp_rms=1.28 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 0: placed on map orbit 97.20 mm, design orbit 97.20 mm (in-plane scale 1.00000)
+[dbg-path] mag 0: ref_transit=1.9175 ns  ext_transit=1.9159 ns  ratio=1.0009 | ref_path=0.5388 m  ext_path=0.5383 m  arc(rho*theta)=0.3223  2*drift=0.2160
+[magnet_fieldmap] mag 0: KE_c=954.9 keV  bscale=1.0111  ref_bend=189.90 deg  ref_transit=1.9175 ns (analytic 1.9159 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 0: staged 339377 / 346195  (lost: gap=0  radial=6818  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 0: <y>=0.72 <z>=0.01 mm  <yp>=-0.11 <zp>=0.01 mr | y_rms=6.91 z_rms=9.14 mm  yp_rms=2.82 zp_rms=4.45 mr | e_y=17.77 mm-mrad
+[dbg-in]  mag 1: N=318542 | <y>=-0.02 <z>=0.01 mm  <yp>=-0.13 <zp>=0.01 mr | y_rms=6.19 z_rms=8.01 mm  yp_rms=2.02 zp_rms=2.14 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 1: placed on map orbit 167.70 mm, design orbit 169.59 mm (in-plane scale 0.98883)
+[dbg-path] mag 1: ref_transit=2.4650 ns  ext_transit=2.4619 ns  ratio=1.0012 | ref_path=0.7225 m  ext_path=0.7216 m  arc(rho*theta)=0.5861  2*drift=0.1356
+[magnet_fieldmap] mag 1: KE_c=1925.1 keV  bscale=1.1095  ref_bend=197.80 deg  ref_transit=2.4650 ns (analytic 2.4619 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 1: staged 314988 / 318542  (lost: gap=0  radial=3554  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 1: <y>=0.21 <z>=0.01 mm  <yp>=-0.46 <zp>=0.00 mr | y_rms=6.91 z_rms=6.59 mm  yp_rms=2.13 zp_rms=6.68 mr | e_y=14.73 mm-mrad
+[dbg-in]  mag 2: N=309588 | <y>=-0.73 <z>=-0.00 mm  <yp>=-0.42 <zp>=-0.01 mr | y_rms=5.37 z_rms=7.11 mm  yp_rms=1.95 zp_rms=4.63 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 2: placed on map orbit 170.50 mm, design orbit 171.48 mm (in-plane scale 0.99427)
+[dbg-path] mag 2: ref_transit=2.5394 ns  ext_transit=2.5371 ns  ratio=1.0009 | ref_path=0.7527 m  ext_path=0.7520 m  arc(rho*theta)=0.5926  2*drift=0.1594
+[magnet_fieldmap] mag 2: KE_c=2896.0 keV  bscale=1.5553  ref_bend=197.88 deg  ref_transit=2.5394 ns (analytic 2.5371 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 2: staged 307845 / 309588  (lost: gap=0  radial=1743  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 2: <y>=1.23 <z>=-0.00 mm  <yp>=0.39 <zp>=0.00 mr | y_rms=5.68 z_rms=7.97 mm  yp_rms=1.89 zp_rms=5.19 mr | e_y=9.52 mm-mrad
+[dbg-in]  mag 3: N=304282 | <y>=1.52 <z>=0.01 mm  <yp>=0.32 <zp>=0.01 mr | y_rms=6.24 z_rms=5.36 mm  yp_rms=1.68 zp_rms=4.00 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 3: placed on map orbit 170.50 mm, design orbit 172.29 mm (in-plane scale 0.98960)
+[dbg-path] mag 3: ref_transit=2.5719 ns  ext_transit=2.5694 ns  ratio=1.0010 | ref_path=0.7658 m  ext_path=0.7650 m  arc(rho*theta)=0.5954  2*drift=0.1696
+[magnet_fieldmap] mag 3: KE_c=3865.4 keV  bscale=1.9963  ref_bend=197.82 deg  ref_transit=2.5719 ns (analytic 2.5694 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 3: staged 304110 / 304282  (lost: gap=0  radial=172  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 3: <y>=-1.23 <z>=0.02 mm  <yp>=0.31 <zp>=-0.00 mr | y_rms=5.84 z_rms=6.01 mm  yp_rms=1.68 zp_rms=3.90 mr | e_y=8.25 mm-mrad
+[dbg-in]  mag 4: N=303078 | <y>=-0.46 <z>=-0.00 mm  <yp>=0.33 <zp>=-0.01 mr | y_rms=6.61 z_rms=5.14 mm  yp_rms=1.53 zp_rms=3.15 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 4: placed on map orbit 170.50 mm, design orbit 172.68 mm (in-plane scale 0.98739)
+[dbg-path] mag 4: ref_transit=2.5869 ns  ext_transit=2.5843 ns  ratio=1.0010 | ref_path=0.7720 m  ext_path=0.7712 m  arc(rho*theta)=0.5967  2*drift=0.1745
+[magnet_fieldmap] mag 4: KE_c=4834.9 keV  bscale=2.4379  ref_bend=197.79 deg  ref_transit=2.5869 ns (analytic 2.5843 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 4: staged 300662 / 303078  (lost: gap=0  radial=2416  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 4: <y>=0.81 <z>=-0.00 mm  <yp>=-0.13 <zp>=-0.00 mr | y_rms=6.53 z_rms=5.42 mm  yp_rms=1.35 zp_rms=3.91 mr | e_y=8.04 mm-mrad
+[dbg-in]  mag 5: N=300546 | <y>=0.42 <z>=-0.01 mm  <yp>=-0.15 <zp>=-0.00 mr | y_rms=6.75 z_rms=5.31 mm  yp_rms=1.28 zp_rms=3.29 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 5: placed on map orbit 170.50 mm, design orbit 172.91 mm (in-plane scale 0.98608)
+[dbg-path] mag 5: ref_transit=2.5960 ns  ext_transit=2.5933 ns  ratio=1.0010 | ref_path=0.7757 m  ext_path=0.7749 m  arc(rho*theta)=0.5975  2*drift=0.1774
+[magnet_fieldmap] mag 5: KE_c=5804.6 keV  bscale=2.8795  ref_bend=197.77 deg  ref_transit=2.5960 ns (analytic 2.5933 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 5: staged 300471 / 300546  (lost: gap=0  radial=75  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 5: <y>=-0.08 <z>=-0.01 mm  <yp>=0.44 <zp>=0.01 mr | y_rms=6.55 z_rms=5.48 mm  yp_rms=1.26 zp_rms=3.66 mr | e_y=7.65 mm-mrad
+[dbg-in]  mag 6: N=300329 | <y>=0.73 <z>=0.00 mm  <yp>=0.43 <zp>=0.01 mr | y_rms=6.73 z_rms=4.02 mm  yp_rms=1.20 zp_rms=3.14 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 6: placed on map orbit 170.50 mm, design orbit 173.05 mm (in-plane scale 0.98528)
+[dbg-path] mag 6: ref_transit=2.6014 ns  ext_transit=2.5987 ns  ratio=1.0010 | ref_path=0.7780 m  ext_path=0.7772 m  arc(rho*theta)=0.5980  2*drift=0.1792
+[magnet_fieldmap] mag 6: KE_c=6774.9 keV  bscale=3.3214  ref_bend=197.76 deg  ref_transit=2.6014 ns (analytic 2.5987 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 6: staged 297354 / 300329  (lost: gap=0  radial=2975  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 6: <y>=-0.37 <z>=0.00 mm  <yp>=0.16 <zp>=0.00 mr | y_rms=6.71 z_rms=4.86 mm  yp_rms=1.45 zp_rms=2.78 mr | e_y=9.69 mm-mrad
+[dbg-in]  mag 7: N=296795 | <y>=-0.07 <z>=0.02 mm  <yp>=0.14 <zp>=0.01 mr | y_rms=6.16 z_rms=4.57 mm  yp_rms=1.43 zp_rms=2.45 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 7: placed on map orbit 170.50 mm, design orbit 173.14 mm (in-plane scale 0.98473)
+[dbg-path] mag 7: ref_transit=2.6053 ns  ext_transit=2.6025 ns  ratio=1.0011 | ref_path=0.7795 m  ext_path=0.7787 m  arc(rho*theta)=0.5983  2*drift=0.1804
+[magnet_fieldmap] mag 7: KE_c=7744.2 keV  bscale=3.7629  ref_bend=197.75 deg  ref_transit=2.6053 ns (analytic 2.6025 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 7: staged 296406 / 296795  (lost: gap=0  radial=389  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 7: <y>=0.28 <z>=0.02 mm  <yp>=0.07 <zp>=-0.01 mr | y_rms=5.78 z_rms=4.68 mm  yp_rms=1.33 zp_rms=3.51 mr | e_y=7.59 mm-mrad
+[dbg-in]  mag 8: N=296373 | <y>=0.37 <z>=-0.01 mm  <yp>=0.06 <zp>=-0.02 mr | y_rms=5.98 z_rms=4.00 mm  yp_rms=1.31 zp_rms=3.12 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 8: placed on map orbit 170.50 mm, design orbit 173.21 mm (in-plane scale 0.98436)
+[dbg-path] mag 8: ref_transit=2.6078 ns  ext_transit=2.6050 ns  ratio=1.0011 | ref_path=0.7806 m  ext_path=0.7798 m  arc(rho*theta)=0.5986  2*drift=0.1812
+[magnet_fieldmap] mag 8: KE_c=8713.7 keV  bscale=4.2046  ref_bend=197.74 deg  ref_transit=2.6078 ns (analytic 2.6050 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 8: staged 296169 / 296373  (lost: gap=0  radial=204  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 8: <y>=-0.14 <z>=-0.02 mm  <yp>=0.27 <zp>=-0.00 mr | y_rms=5.98 z_rms=4.81 mm  yp_rms=1.20 zp_rms=2.66 mr | e_y=6.99 mm-mrad
+== scan_M2ag__map3r=0.log
+    E_scale  = 1.5000e+06 V/m
+[dbg-in]  mag 0: N=346195 | <y>=0.06 <z>=0.00 mm  <yp>=0.04 <zp>=0.00 mr | y_rms=5.83 z_rms=8.28 mm  yp_rms=3.13 zp_rms=1.28 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 0: placed on map orbit 97.20 mm, design orbit 97.20 mm (in-plane scale 1.00000)
+[dbg-path] mag 0: ref_transit=1.9175 ns  ext_transit=1.9159 ns  ratio=1.0009 | ref_path=0.5388 m  ext_path=0.5383 m  arc(rho*theta)=0.3223  2*drift=0.2160
+[magnet_fieldmap] mag 0: KE_c=954.9 keV  bscale=1.0111  ref_bend=189.90 deg  ref_transit=1.9175 ns (analytic 1.9159 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 0: staged 339377 / 346195  (lost: gap=0  radial=6818  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 0: <y>=0.72 <z>=0.01 mm  <yp>=-0.11 <zp>=0.01 mr | y_rms=6.91 z_rms=9.14 mm  yp_rms=2.82 zp_rms=4.45 mr | e_y=17.77 mm-mrad
+[dbg-in]  mag 1: N=318542 | <y>=-0.02 <z>=0.01 mm  <yp>=-0.13 <zp>=0.01 mr | y_rms=6.19 z_rms=8.01 mm  yp_rms=2.02 zp_rms=2.14 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 1: placed on map orbit 167.70 mm, design orbit 169.59 mm (in-plane scale 0.98883)
+[dbg-path] mag 1: ref_transit=2.4650 ns  ext_transit=2.4619 ns  ratio=1.0012 | ref_path=0.7225 m  ext_path=0.7216 m  arc(rho*theta)=0.5861  2*drift=0.1356
+[magnet_fieldmap] mag 1: KE_c=1925.1 keV  bscale=1.1095  ref_bend=197.80 deg  ref_transit=2.4650 ns (analytic 2.4619 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 1: staged 314988 / 318542  (lost: gap=0  radial=3554  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 1: <y>=0.21 <z>=0.01 mm  <yp>=-0.46 <zp>=0.00 mr | y_rms=6.91 z_rms=6.59 mm  yp_rms=2.13 zp_rms=6.68 mr | e_y=14.73 mm-mrad
+[dbg-in]  mag 2: N=309588 | <y>=-0.73 <z>=-0.00 mm  <yp>=-0.42 <zp>=-0.01 mr | y_rms=5.37 z_rms=7.11 mm  yp_rms=1.95 zp_rms=4.63 mr | already |z|>gap at entry: 0
+[dbg-path] mag 2: ref_transit=2.5394 ns  ext_transit=2.5370 ns  ratio=1.0010 | ref_path=0.7527 m  ext_path=0.7520 m  arc(rho*theta)=0.5926  2*drift=0.1594
+[magnet_fieldmap] mag 2: KE_c=2896.0 keV  bscale=1.5552  ref_bend=197.87 deg  ref_transit=2.5394 ns (analytic 2.5370 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 2: staged 307806 / 309588  (lost: gap=0  radial=1782  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 2: <y>=1.22 <z>=-0.00 mm  <yp>=0.49 <zp>=0.00 mr | y_rms=5.71 z_rms=7.93 mm  yp_rms=2.18 zp_rms=5.63 mr | e_y=9.59 mm-mrad
+[dbg-in]  mag 3: N=303842 | <y>=1.65 <z>=0.01 mm  <yp>=0.40 <zp>=0.02 mr | y_rms=7.01 z_rms=5.12 mm  yp_rms=1.91 zp_rms=4.33 mr | already |z|>gap at entry: 0
+[dbg-path] mag 3: ref_transit=2.5718 ns  ext_transit=2.5692 ns  ratio=1.0010 | ref_path=0.7657 m  ext_path=0.7649 m  arc(rho*theta)=0.5954  2*drift=0.1696
+[magnet_fieldmap] mag 3: KE_c=3865.3 keV  bscale=1.9959  ref_bend=197.78 deg  ref_transit=2.5718 ns (analytic 2.5692 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 3: staged 303184 / 303842  (lost: gap=0  radial=658  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 3: <y>=-1.31 <z>=0.02 mm  <yp>=0.57 <zp>=-0.01 mr | y_rms=6.49 z_rms=5.94 mm  yp_rms=2.41 zp_rms=4.04 mr | e_y=12.84 mm-mrad
+[dbg-in]  mag 4: N=297306 | <y>=-0.39 <z>=-0.00 mm  <yp>=0.50 <zp>=-0.01 mr | y_rms=7.81 z_rms=4.49 mm  yp_rms=2.13 zp_rms=3.26 mr | already |z|>gap at entry: 0
+[dbg-path] mag 4: ref_transit=2.5864 ns  ext_transit=2.5838 ns  ratio=1.0010 | ref_path=0.7718 m  ext_path=0.7710 m  arc(rho*theta)=0.5967  2*drift=0.1743
+[magnet_fieldmap] mag 4: KE_c=4834.1 keV  bscale=2.4371  ref_bend=197.74 deg  ref_transit=2.5864 ns (analytic 2.5838 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 4: staged 291633 / 297306  (lost: gap=0  radial=5673  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 4: <y>=1.03 <z>=-0.01 mm  <yp>=0.85 <zp>=0.01 mr | y_rms=7.72 z_rms=4.95 mm  yp_rms=2.43 zp_rms=3.43 mr | e_y=17.86 mm-mrad
+[dbg-in]  mag 5: N=290018 | <y>=2.40 <z>=0.00 mm  <yp>=0.82 <zp>=0.01 mr | y_rms=8.63 z_rms=4.49 mm  yp_rms=2.29 zp_rms=2.87 mr | already |z|>gap at entry: 0
+[dbg-path] mag 5: ref_transit=2.5957 ns  ext_transit=2.5931 ns  ratio=1.0010 | ref_path=0.7756 m  ext_path=0.7748 m  arc(rho*theta)=0.5975  2*drift=0.1773
+[magnet_fieldmap] mag 5: KE_c=5802.9 keV  bscale=2.8780  ref_bend=197.70 deg  ref_transit=2.5957 ns (analytic 2.5931 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 5: staged 280516 / 290018  (lost: gap=0  radial=9502  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 5: <y>=-1.49 <z>=0.00 mm  <yp>=1.08 <zp>=0.01 mr | y_rms=8.05 z_rms=5.06 mm  yp_rms=3.20 zp_rms=3.73 mr | e_y=25.71 mm-mrad
+[dbg-in]  mag 6: N=265947 | <y>=0.28 <z>=0.01 mm  <yp>=1.07 <zp>=0.01 mr | y_rms=8.06 z_rms=4.26 mm  yp_rms=2.78 zp_rms=3.15 mr | already |z|>gap at entry: 0
+[dbg-path] mag 6: ref_transit=2.6007 ns  ext_transit=2.5980 ns  ratio=1.0010 | ref_path=0.7777 m  ext_path=0.7769 m  arc(rho*theta)=0.5980  2*drift=0.1790
+[magnet_fieldmap] mag 6: KE_c=6768.1 keV  bscale=3.3177  ref_bend=197.68 deg  ref_transit=2.6007 ns (analytic 2.5980 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 6: staged 255716 / 265947  (lost: gap=0  radial=10231  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 6: <y>=0.64 <z>=0.00 mm  <yp>=0.60 <zp>=0.01 mr | y_rms=7.54 z_rms=4.88 mm  yp_rms=3.89 zp_rms=3.40 mr | e_y=29.17 mm-mrad
+[dbg-in]  mag 7: N=238743 | <y>=2.10 <z>=0.04 mm  <yp>=0.82 <zp>=0.02 mr | y_rms=8.01 z_rms=4.42 mm  yp_rms=3.03 zp_rms=2.82 mr | already |z|>gap at entry: 0
+[dbg-path] mag 7: ref_transit=2.6052 ns  ext_transit=2.6026 ns  ratio=1.0010 | ref_path=0.7795 m  ext_path=0.7787 m  arc(rho*theta)=0.5983  2*drift=0.1804
+[magnet_fieldmap] mag 7: KE_c=7731.1 keV  bscale=3.7558  ref_bend=197.67 deg  ref_transit=2.6052 ns (analytic 2.6026 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 7: staged 232018 / 238743  (lost: gap=0  radial=6725  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 7: <y>=-1.35 <z>=0.04 mm  <yp>=0.79 <zp>=-0.01 mr | y_rms=7.53 z_rms=4.92 mm  yp_rms=3.88 zp_rms=3.78 mr | e_y=28.43 mm-mrad
+[dbg-in]  mag 8: N=209563 | <y>=-0.07 <z>=0.04 mm  <yp>=0.90 <zp>=0.00 mr | y_rms=7.66 z_rms=4.34 mm  yp_rms=2.77 zp_rms=3.19 mr | already |z|>gap at entry: 0
+[dbg-path] mag 8: ref_transit=2.6065 ns  ext_transit=2.6038 ns  ratio=1.0010 | ref_path=0.7802 m  ext_path=0.7794 m  arc(rho*theta)=0.5985  2*drift=0.1809
+[magnet_fieldmap] mag 8: KE_c=8692.9 keV  bscale=4.1945  ref_bend=197.66 deg  ref_transit=2.6065 ns (analytic 2.6038 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 8: staged 203243 / 209563  (lost: gap=0  radial=6320  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 8: <y>=0.80 <z>=0.01 mm  <yp>=0.66 <zp>=-0.03 mr | y_rms=7.40 z_rms=4.87 mm  yp_rms=3.70 zp_rms=3.54 mr | e_y=27.07 mm-mrad
+== scan_f3cstg__phi=250.5.log
+    E_scale  = 1.5000e+06 V/m
+[dbg-in]  mag 0: N=346195 | <y>=0.06 <z>=0.00 mm  <yp>=0.04 <zp>=0.00 mr | y_rms=5.83 z_rms=8.28 mm  yp_rms=3.13 zp_rms=1.28 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 0: placed on map orbit 97.20 mm, design orbit 97.20 mm (in-plane scale 1.00000)
+[dbg-path] mag 0: ref_transit=1.9178 ns  ext_transit=1.9159 ns  ratio=1.0010 | ref_path=0.5389 m  ext_path=0.5383 m  arc(rho*theta)=0.3223  2*drift=0.2160
+[magnet_fieldmap] mag 0: KE_c=954.9 keV  bscale=1.0118  ref_bend=189.91 deg  ref_transit=1.9178 ns (analytic 1.9159 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 0: staged 340152 / 346195  (lost: gap=0  radial=6043  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 0: <y>=0.71 <z>=0.01 mm  <yp>=-0.67 <zp>=0.01 mr | y_rms=6.95 z_rms=8.94 mm  yp_rms=3.09 zp_rms=5.61 mr | e_y=18.89 mm-mrad
+[dbg-in]  mag 1: N=320170 | <y>=-0.83 <z>=0.01 mm  <yp>=-0.58 <zp>=0.01 mr | y_rms=6.62 z_rms=7.46 mm  yp_rms=2.17 zp_rms=2.74 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 1: placed on map orbit 167.70 mm, design orbit 169.59 mm (in-plane scale 0.98888)
+[dbg-path] mag 1: ref_transit=2.4645 ns  ext_transit=2.4614 ns  ratio=1.0013 | ref_path=0.7224 m  ext_path=0.7215 m  arc(rho*theta)=0.5860  2*drift=0.1354
+[magnet_fieldmap] mag 1: KE_c=1925.3 keV  bscale=1.1098  ref_bend=197.80 deg  ref_transit=2.4645 ns (analytic 2.4614 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 1: staged 315899 / 320170  (lost: gap=0  radial=4271  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 1: <y>=1.17 <z>=0.00 mm  <yp>=-0.07 <zp>=0.00 mr | y_rms=7.01 z_rms=6.00 mm  yp_rms=2.02 zp_rms=6.09 mr | e_y=14.07 mm-mrad
+[dbg-in]  mag 2: N=309531 | <y>=0.44 <z>=-0.00 mm  <yp>=-0.14 <zp>=-0.01 mr | y_rms=5.73 z_rms=6.95 mm  yp_rms=1.84 zp_rms=4.17 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 2: placed on map orbit 170.50 mm, design orbit 171.47 mm (in-plane scale 0.99436)
+[dbg-path] mag 2: ref_transit=2.5387 ns  ext_transit=2.5363 ns  ratio=1.0009 | ref_path=0.7525 m  ext_path=0.7517 m  arc(rho*theta)=0.5925  2*drift=0.1592
+[magnet_fieldmap] mag 2: KE_c=2895.3 keV  bscale=1.5551  ref_bend=197.89 deg  ref_transit=2.5387 ns (analytic 2.5363 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 2: staged 304159 / 309531  (lost: gap=0  radial=5372  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 2: <y>=0.14 <z>=-0.01 mm  <yp>=-0.06 <zp>=0.00 mr | y_rms=6.33 z_rms=7.82 mm  yp_rms=1.97 zp_rms=5.92 mr | e_y=10.22 mm-mrad
+[dbg-in]  mag 3: N=297167 | <y>=0.19 <z>=0.01 mm  <yp>=0.00 <zp>=0.01 mr | y_rms=6.79 z_rms=5.37 mm  yp_rms=1.66 zp_rms=4.29 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 3: placed on map orbit 170.50 mm, design orbit 172.29 mm (in-plane scale 0.98963)
+[dbg-path] mag 3: ref_transit=2.5717 ns  ext_transit=2.5691 ns  ratio=1.0010 | ref_path=0.7657 m  ext_path=0.7649 m  arc(rho*theta)=0.5954  2*drift=0.1695
+[magnet_fieldmap] mag 3: KE_c=3863.7 keV  bscale=1.9955  ref_bend=197.83 deg  ref_transit=2.5717 ns (analytic 2.5691 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 3: staged 297148 / 297167  (lost: gap=0  radial=19  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 3: <y>=0.13 <z>=0.01 mm  <yp>=0.53 <zp>=0.00 mr | y_rms=6.03 z_rms=5.95 mm  yp_rms=1.63 zp_rms=3.60 mr | e_y=8.01 mm-mrad
+[dbg-in]  mag 4: N=296120 | <y>=1.02 <z>=0.00 mm  <yp>=0.51 <zp>=-0.01 mr | y_rms=6.77 z_rms=4.95 mm  yp_rms=1.47 zp_rms=2.89 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 4: placed on map orbit 170.50 mm, design orbit 172.68 mm (in-plane scale 0.98738)
+[dbg-path] mag 4: ref_transit=2.5871 ns  ext_transit=2.5845 ns  ratio=1.0010 | ref_path=0.7720 m  ext_path=0.7712 m  arc(rho*theta)=0.5967  2*drift=0.1745
+[magnet_fieldmap] mag 4: KE_c=4833.0 keV  bscale=2.4368  ref_bend=197.79 deg  ref_transit=2.5871 ns (analytic 2.5845 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 4: staged 290722 / 296120  (lost: gap=0  radial=5398  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 4: <y>=-0.52 <z>=-0.00 mm  <yp>=-0.37 <zp>=-0.01 mr | y_rms=6.88 z_rms=5.26 mm  yp_rms=1.30 zp_rms=4.01 mr | e_y=7.46 mm-mrad
+[dbg-in]  mag 5: N=288499 | <y>=-0.98 <z>=-0.01 mm  <yp>=-0.33 <zp>=-0.01 mr | y_rms=7.07 z_rms=5.04 mm  yp_rms=1.18 zp_rms=3.32 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 5: placed on map orbit 170.50 mm, design orbit 172.91 mm (in-plane scale 0.98607)
+[dbg-path] mag 5: ref_transit=2.5961 ns  ext_transit=2.5934 ns  ratio=1.0011 | ref_path=0.7757 m  ext_path=0.7749 m  arc(rho*theta)=0.5975  2*drift=0.1774
+[magnet_fieldmap] mag 5: KE_c=5801.5 keV  bscale=2.8778  ref_bend=197.77 deg  ref_transit=2.5961 ns (analytic 2.5934 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 5: staged 288313 / 288499  (lost: gap=0  radial=186  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 5: <y>=1.32 <z>=-0.01 mm  <yp>=0.48 <zp>=0.01 mr | y_rms=6.59 z_rms=5.20 mm  yp_rms=1.18 zp_rms=3.30 mr | e_y=7.01 mm-mrad
+[dbg-in]  mag 6: N=286934 | <y>=1.90 <z>=-0.00 mm  <yp>=0.43 <zp>=0.01 mr | y_rms=6.70 z_rms=4.02 mm  yp_rms=1.11 zp_rms=2.84 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 6: placed on map orbit 170.50 mm, design orbit 173.05 mm (in-plane scale 0.98527)
+[dbg-path] mag 6: ref_transit=2.6016 ns  ext_transit=2.5988 ns  ratio=1.0011 | ref_path=0.7780 m  ext_path=0.7772 m  arc(rho*theta)=0.5980  2*drift=0.1792
+[magnet_fieldmap] mag 6: KE_c=6771.0 keV  bscale=3.3194  ref_bend=197.76 deg  ref_transit=2.6016 ns (analytic 2.5988 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 6: staged 280101 / 286934  (lost: gap=0  radial=6833  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 6: <y>=-1.30 <z>=0.01 mm  <yp>=-0.03 <zp>=0.00 mr | y_rms=6.68 z_rms=4.66 mm  yp_rms=1.13 zp_rms=2.91 mr | e_y=7.32 mm-mrad
+[dbg-in]  mag 7: N=279327 | <y>=-1.22 <z>=0.02 mm  <yp>=-0.03 <zp>=0.01 mr | y_rms=6.58 z_rms=4.19 mm  yp_rms=1.09 zp_rms=2.55 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 7: placed on map orbit 170.50 mm, design orbit 173.14 mm (in-plane scale 0.98473)
+[dbg-path] mag 7: ref_transit=2.6053 ns  ext_transit=2.6025 ns  ratio=1.0011 | ref_path=0.7795 m  ext_path=0.7787 m  arc(rho*theta)=0.5983  2*drift=0.1804
+[magnet_fieldmap] mag 7: KE_c=7739.1 keV  bscale=3.7604  ref_bend=197.75 deg  ref_transit=2.6053 ns (analytic 2.6025 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 7: staged 278678 / 279327  (lost: gap=0  radial=649  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 7: <y>=1.45 <z>=0.02 mm  <yp>=0.12 <zp>=-0.02 mr | y_rms=5.98 z_rms=4.24 mm  yp_rms=0.97 zp_rms=2.99 mr | e_y=5.59 mm-mrad
+[dbg-in]  mag 8: N=278353 | <y>=1.48 <z>=-0.01 mm  <yp>=0.09 <zp>=-0.02 mr | y_rms=5.95 z_rms=3.91 mm  yp_rms=0.95 zp_rms=2.63 mr | already |z|>gap at entry: 0
+[magnet_fieldmap] mag 8: placed on map orbit 170.50 mm, design orbit 173.21 mm (in-plane scale 0.98436)
+[dbg-path] mag 8: ref_transit=2.6078 ns  ext_transit=2.6050 ns  ratio=1.0011 | ref_path=0.7806 m  ext_path=0.7798 m  arc(rho*theta)=0.5986  2*drift=0.1812
+[magnet_fieldmap] mag 8: KE_c=8708.0 keV  bscale=4.2018  ref_bend=197.75 deg  ref_transit=2.6078 ns (analytic 2.6050 ns)  edge=0.0 deg
+[magnet_fieldmap] mag 8: staged 276816 / 278353  (lost: gap=0  radial=1537  off-axis=0  no-exit=0  runaway=0)  [rap=25 mm]
+[dbg-out] mag 8: <y>=-1.19 <z>=-0.02 mm  <yp>=0.15 <zp>=0.00 mr | y_rms=6.15 z_rms=4.50 mm  yp_rms=0.90 zp_rms=2.85 mr | e_y=5.42 mm-mrad

@@ -1,0 +1,128 @@
+
+scan_prodg_xon__phi=251.5.log   (I_avg 160 mA; % of gun particles; energy at loss in keV)
+  stage      region            E_keV   lost %      kW   count
+  pass 1     bore                 477   12.246     9.35   pct
+  pass 1     EXIT-hole            953    1.004     1.53   pct
+  M1         magnet radial        953    2.816     4.29   exact
+  pass 2     ENTRY-hole           953    3.189     4.86   exact
+  pass 2     bore                1433    5.503    12.62   exact
+  pass 2     EXIT-hole           1925    1.532     4.72   exact
+  M2         magnet radial       1925    1.887     5.81   exact
+  pass 3     ENTRY-hole          1925    2.694     8.30   exact
+  pass 3     bore                2412    0.175     0.68   exact
+  pass 3     EXIT-hole           2900    0.055     0.26   exact
+  M3         magnet radial       2900    0.113     0.52   exact
+  pass 4     ENTRY-hole          2900    0.415     1.92   exact
+  pass 4     bore                3385    0.243     1.32   exact
+  pass 4     EXIT-hole           3872    0.488     3.02   exact
+  M4         magnet radial       3872    0.016     0.10   exact
+  pass 5     ENTRY-hole          3872    0.124     0.77   exact
+  pass 5     bore                4357    0.022     0.15   exact
+  pass 5     EXIT-hole           4844    0.074     0.57   exact
+  M5         magnet radial       4844    0.039     0.30   exact
+  pass 6     ENTRY-hole          4844    0.002     0.02   exact
+  pass 6     bore                5330    0.023     0.20   exact
+  pass 6     EXIT-hole           5815    0.076     0.71   exact
+  M6         magnet radial       5815    0.056     0.52   exact
+  pass 7     ENTRY-hole          5815    0.054     0.51   exact
+  pass 7     bore                6302    0.005     0.05   exact
+  pass 7     EXIT-hole           6787    0.039     0.43   exact
+  M7         magnet radial       6787    0.002     0.02   exact
+  pass 8     ENTRY-hole          6787    0.217     2.35   exact
+  pass 8     bore                7274    0.282     3.28   exact
+  pass 8     EXIT-hole           7759    0.245     3.05   exact
+  M8         magnet radial       7759    0.004     0.05   exact
+  pass 9     ENTRY-hole          7759    0.002     0.03   exact
+  pass 9     bore                8246    0.001     0.02   exact
+  pass 9     EXIT-hole           8730    0.008     0.11   exact
+  M9         magnet radial       8730    0.060     0.84   exact
+  pass 10    ENTRY-hole          8730    0.191     2.67   exact
+  pass 10    bore                9218    0.400     5.91   exact
+  pass 10    EXIT-hole           9702    0.199     3.09   exact
+  lost 34.50 % -> 84.9 kW | output 65.50 %, 104.8 mA at 9.702 MeV = 1016.7 kW | gun 8.0 kW | RF to beam = out + lost - gun = 1093.6 kW
+    pass 1: from LOSSES %, regions sum to 726799, lost 729562 (rescale 1.0038)
+    pass 2: EXACT (progress counts close on 4621416 injected)
+    pass 3: EXACT (progress counts close on 3954550 injected)
+    pass 4: EXACT (progress counts close on 3787302 injected)
+    pass 5: EXACT (progress counts close on 3723343 injected)
+    pass 6: EXACT (progress counts close on 3709120 injected)
+    pass 7: EXACT (progress counts close on 3700438 injected)
+    pass 8: EXACT (progress counts close on 3694879 injected)
+    pass 9: EXACT (progress counts close on 3653683 injected)
+    pass 10: EXACT (progress counts close on 3649744 injected)
+    check: lost 1899862 + out 3606188 = 5506050 vs gun 5506050
+  written: scan_prodg_xon__phi=251.5_lossmap.csv
+
+scan_prodg_xoff__phi=251.5.log   (I_avg 160 mA; % of gun particles; energy at loss in keV)
+  stage      region            E_keV   lost %      kW   count
+  pass 1     bore                 477    9.195     7.02   pct
+  pass 1     EXIT-hole            954    0.300     0.46   pct
+  M1         magnet radial        954    1.585     2.42   exact
+  pass 2     ENTRY-hole           954    2.227     3.40   exact
+  pass 2     bore                1435    3.948     9.07   exact
+  pass 2     EXIT-hole           1926    0.666     2.05   exact
+  M2         magnet radial       1926    1.270     3.91   exact
+  pass 3     ENTRY-hole          1926    2.043     6.30   exact
+  pass 3     bore                2413    0.157     0.61   exact
+  pass 3     EXIT-hole           2900    0.031     0.14   exact
+  M3         magnet radial       2900    0.061     0.29   exact
+  pass 4     ENTRY-hole          2900    0.291     1.35   exact
+  pass 4     bore                3385    0.188     1.02   exact
+  pass 4     EXIT-hole           3872    0.229     1.42   exact
+  M4         magnet radial       3872    0.003     0.02   exact
+  pass 5     ENTRY-hole          3872    0.032     0.20   exact
+  pass 5     bore                4356    0.008     0.05   exact
+  pass 5     EXIT-hole           4842    0.039     0.30   exact
+  M5         magnet radial       4842    0.003     0.02   exact
+  pass 6     bore                5329    0.025     0.22   exact
+  pass 6     EXIT-hole           5813    0.076     0.71   exact
+  M6         magnet radial       5813    0.004     0.04   exact
+  pass 7     ENTRY-hole          5813    0.005     0.05   exact
+  pass 7     bore                6300    0.005     0.05   exact
+  pass 7     EXIT-hole           6784    0.005     0.06   exact
+  M7         magnet radial       6784    0.002     0.02   exact
+  pass 8     ENTRY-hole          6784    0.030     0.33   exact
+  pass 8     bore                7271    0.302     3.51   exact
+  pass 8     EXIT-hole           7754    0.161     2.00   exact
+  M8         magnet radial       7754    0.002     0.02   exact
+  pass 9     ENTRY-hole          7754    0.004     0.05   exact
+  pass 9     EXIT-hole           8722    0.002     0.03   exact
+  M9         magnet radial       8722    0.002     0.03   exact
+  pass 10    ENTRY-hole          8722    0.075     1.05   pct
+  pass 10    bore                9210    0.375     5.53   pct
+  pass 10    EXIT-hole           9691    0.225     3.49   pct
+  lost 23.58 % -> 57.2 kW | output 76.42 %, 122.3 mA at 9.691 MeV = 1185.0 kW | gun 8.0 kW | RF to beam = out + lost - gun = 1234.2 kW
+    pass 1: from LOSSES %, regions sum to 523075, lost 522814 (rescale 0.9995)
+    pass 2: EXACT (progress counts close on 4895969 injected)
+    pass 3: EXACT (progress counts close on 4449336 injected)
+    pass 4: EXACT (progress counts close on 4323120 injected)
+    pass 5: EXACT (progress counts close on 4283988 injected)
+    pass 6: EXACT (progress counts close on 4279472 injected)
+    pass 7: EXACT (progress counts close on 4273616 injected)
+    pass 8: EXACT (progress counts close on 4272665 injected)
+    pass 9: EXACT (progress counts close on 4245400 injected)
+    pass 10: from LOSSES %, regions sum to 38205, lost 37215 (rescale 0.9741)
+    check: lost 1298316 + out 4207734 = 5506050 vs gun 5506050
+  written: scan_prodg_xoff__phi=251.5_lossmap.csv
+
+lost kW by stage:   scan_prodg_xon__phi=251.5.log  |  scan_prodg_xoff__phi=251.5.log
+  pass 1        10.88  |      7.48
+  M1             4.29  |      2.42
+  pass 2        22.20  |     14.52
+  M2             5.81  |      3.91
+  pass 3         9.23  |      7.04
+  M3             0.52  |      0.29
+  pass 4         6.26  |      3.78
+  M4             0.10  |      0.02
+  pass 5         1.49  |      0.56
+  M5             0.30  |      0.02
+  pass 6         0.92  |      0.93
+  M6             0.52  |      0.04
+  pass 7         0.99  |      0.16
+  M7             0.02  |      0.02
+  pass 8         8.68  |      5.84
+  M8             0.05  |      0.02
+  pass 9         0.16  |      0.08
+  M9             0.84  |      0.03
+  pass 10       11.67  |     10.08
+  total          84.9  |      57.2

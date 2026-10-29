@@ -1,0 +1,2 @@
+setting,pass 1,M1 + pass 2,M2 + pass 3,M3 + pass 4,E_out_keV,M1_slip_deg
+map=m1s_e6.mag,91.670,82.970,76.750,72.790,3845.2,-0.71

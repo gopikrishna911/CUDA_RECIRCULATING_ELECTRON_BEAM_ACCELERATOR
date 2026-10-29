@@ -1,0 +1,11 @@
+[cavity] cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin: v5, grid 88x256x84, a=0.3333 b_outer=1.0500 b_cav=1.0000 L=1.3950 m, f=107.4130 MHz, E_scale=1.5000e+06
+[holes] aperture_fields.bin: tables 801x101, s -100..100 mm, wall 3.0 mm, faces a=0.3333 b_cav=1.0000
+
+Part C -- beta -> 1: max over phase of the gain of a rigid particle (constant speed, on axis) and of an integrated particle, staging plane to exit plane; V_tot = 1098.6 keV
+  52 integrated particles, dt=0.2 ps [40 s]
+   KE_in [keV]    beta     rigid max [keV]  TTF     integrated max [keV]  TTF    diff [keV]   phase offset [deg]
+        956.0   0.937372         975.75   0.8882         975.47        0.8879      -0.28      +2.92
+       1920.0   0.977658         975.30   0.8878         974.81        0.8873      -0.49      +0.64
+       4823.0   0.995401         973.97   0.8866         973.92        0.8865      -0.05      +0.08
+       9184.0   0.998610         973.67   0.8863         973.67        0.8863      +0.00      +0.01
+  the rigid gain is the beta -> 1 limit; the integrated gain must approach it as beta -> 1.
