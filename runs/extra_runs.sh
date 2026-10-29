@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# extra_runs.sh -- single runs added after the blocks. Run from the repository root:
-#   bash runs/extra_runs.sh > extra_runs.txt 2>&1
+# extra_runs.sh -- single runs added after the blocks. Run in work/:
+#   cd work && bash ../runs/extra_runs.sh > extra_runs.txt 2>&1
 
 # Field past the sleeve ends faded (python3 field_models/shield_maps.py first), selected point, crossing off.
 # Reference: cmpmod in blockAg_runs.sh.

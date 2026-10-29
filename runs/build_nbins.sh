@@ -24,21 +24,21 @@ for pair in "dt2 2.0" "dt05 0.5"; do
   sed -i -E "s/^(constexpr[[:space:]]+double[[:space:]]+dt[[:space:]]*=[[:space:]]*)1\.0e-12;/\1${v}e-12;/" src/constants.h
   [ "$(changed)" = 1 ] || fail "the dt edit for $tag did not change exactly one line"
   grep -n "^constexpr double dt" src/constants.h
-  $NVCC $FLAGS $SRC -o recirc_tracker_$tag || fail "build $tag"
+  $NVCC $FLAGS $SRC -o work/recirc_tracker_$tag || fail "build $tag"
   restore; echo "built recirc_tracker_$tag"
 done
 
-$NVCC $FLAGS -DMT_DT=3.0e-13  $SRC -o recirc_tracker_mt3   || fail "build mt3";   echo "built recirc_tracker_mt3"
-$NVCC $FLAGS -DMT_DT=0.75e-13 $SRC -o recirc_tracker_mt075 || fail "build mt075"; echo "built recirc_tracker_mt075"
+$NVCC $FLAGS -DMT_DT=3.0e-13  $SRC -o work/recirc_tracker_mt3   || fail "build mt3";   echo "built recirc_tracker_mt3"
+$NVCC $FLAGS -DMT_DT=0.75e-13 $SRC -o work/recirc_tracker_mt075 || fail "build mt075"; echo "built recirc_tracker_mt075"
 
 for pair in "dy2 31" "dy05 121"; do
   set -- $pair; tag=$1; n=$2
   sed -i -E "s/^([[:space:]]*constexpr[[:space:]]+int[[:space:]]+(INJ_Ny|INJ_Nz|CAV_Ny|CAV_Nz)[[:space:]]*=[[:space:]]*)61;/\1${n};/" src/constants.h
   [ "$(changed)" = 4 ] || fail "the grid edit for $tag did not change exactly four lines"
   grep -nE "^[[:space:]]*constexpr[[:space:]]+int[[:space:]]+(INJ_Ny|INJ_Nz|CAV_Ny|CAV_Nz)" src/constants.h
-  $NVCC $FLAGS $SRC -o recirc_tracker_$tag || fail "build $tag"
+  $NVCC $FLAGS $SRC -o work/recirc_tracker_$tag || fail "build $tag"
   restore; echo "built recirc_tracker_$tag"
 done
 
 diff -q src/constants.h src/constants.h.orig > /dev/null && echo "src/constants.h restored (identical to src/constants.h.orig)"
-ls -l recirc_tracker_dt2 recirc_tracker_dt05 recirc_tracker_mt3 recirc_tracker_mt075 recirc_tracker_dy2 recirc_tracker_dy05
+ls -l work/recirc_tracker_dt2 work/recirc_tracker_dt05 work/recirc_tracker_mt3 work/recirc_tracker_mt075 work/recirc_tracker_dy2 work/recirc_tracker_dy05

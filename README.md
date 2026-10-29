@@ -38,13 +38,13 @@ The cavity field is computed with the eigenmode solver
 ## Build
 
 ```
-make                      # recirc_tracker, for sm_86
+make                      # work/recirc_tracker, for sm_86
 make CUDA_ARCH=sm_89      # another GPU
-make verify               # v2_poisson, v3_magnet_matrix, beam_path
+make verify               # work/v2_poisson, work/v3_magnet_matrix, work/beam_path
 ```
 
 The convergence and tolerance runs use test binaries built from the same source with one setting changed.
-Edit `src/constants.h` in a copy, build with the Makefile's `nvcc` line and `-o recirc_tracker_<tag>`, and restore
+Edit `src/constants.h` in a copy, build with the Makefile's `nvcc` line and `-o work/recirc_tracker_<tag>`, and restore
 `src/constants.h`:
 
 | Binary | Change |
@@ -55,9 +55,11 @@ Edit `src/constants.h` in a copy, build with the Makefile's `nvcc` line and `-o 
 
 ## Running
 
-Run everything from the repository root, with the field grids and the cavity field from Zenodo placed there.
+`work/` is the run folder: `make` puts the binaries there, the field grids and the cavity field from Zenodo go there,
+and every run and analysis command starts there. The run scripts are called as `bash ../runs/<script>.sh`.
 
 ```
+cd work
 python3 scan_run.py --tag <tag> --npass 10 --ninj 250 --set name=value ... --vary name=v1,v2,...
 ```
 
@@ -115,14 +117,14 @@ such as `prodn`, `prodf` and `x248` belong to the earlier CST-map study kept for
 
 ## Field data
 
-- **Field models** (this repository): `m1e55_curved.npz`, `m2e85_curved.npz`, `m39e90_curved.npz`, curved-frame
+- **Field models** (`work/`): `m1e55_curved.npz`, `m2e85_curved.npz`, `m39e90_curved.npz`, curved-frame
   models of M1, M2 and M3-M9, evaluated by `field_models/dipole_model_curved_axisfix.py`.
 - **Field grids** (Zenodo): sampled from the models by `field_models/sample_model_to_cst.py` on the node layout
   of the CST exports and converted by `field_models/cst_to_magmap.py`. The faded-sleeve grids of the sleeve-end
-  test come from `python3 field_models/shield_maps.py`.
+  test come from `python3 ../field_models/shield_maps.py`, run in `work/`.
 - **Cavity field** (Zenodo): `cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin`, from CUDA_FDFD_HWR.
-  `aperture_fields.bin` (this repository) holds the aperture-lens tables from `field_models/make_aperture_tables.py`.
-- **Machine file**: `final_mx.mfz`, the selected operating point (bend angles, radii and drifts closed at 248.5°).
+  `aperture_fields.bin` (`work/`) holds the aperture-lens tables from `field_models/make_aperture_tables.py`.
+- **Machine file** (`work/`): `final_mx.mfz`, the selected operating point (bend angles, radii and drifts closed at 248.5°).
 
 ## Figures
 
@@ -134,7 +136,7 @@ such as `prodn`, `prodf` and `x248` belong to the earlier CST-map study kept for
 | Path | Content |
 |---|---|
 | `src/` | tracker source: `recirc_tracker.cu`, `cavity_field.cu`, `magnet.cu`, `magnet_fieldmap.cu` and the headers |
-| `scan_run.py` | runs a parameter grid through the tracker and ranks the results |
+| `work/` | the run folder: `scan_run.py` (runs a parameter grid through the tracker and ranks the results), the run inputs, and the binaries after `make` |
 | `runs/` | run scripts |
 | `analysis/` | post-processing of dumps and logs |
 | `field_models/` | magnet field models, grid sampling and conversion, field checks |

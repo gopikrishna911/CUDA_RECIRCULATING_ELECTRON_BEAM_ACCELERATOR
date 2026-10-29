@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # production_runs.sh -- the selected operating point on the field models: the fgm chain (quarter resolution,
 # interaction on, four rounds) and the production pair prodg_xon / prodg_xoff (5.5 M macroparticles, ninj=3550,
-# space charge in every pass, with dumps). Run from the repository root:
-#   bash runs/production_runs.sh > production_runs.txt 2>&1
+# space charge in every pass, with dumps). Run in work/:
+#   cd work && bash ../runs/production_runs.sh > production_runs.txt 2>&1
 #
 # Round a of the fgm chain took its sources from fm1d, the last round of the earlier CST-map chain at the same
 # point. To start from scratch, use the dump of any converged run at this point, or a crossing-off run

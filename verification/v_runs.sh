@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# v_runs.sh -- verification V1-V3. Run from the repository root after "make verify", with the cavity field and
-# the field grids from Zenodo in the root. Outputs as in results/ (v1_*.txt, v2_poisson.txt, v3_matrix*.txt).
+# v_runs.sh -- verification V1-V3. Run in work/ after "make verify", with the cavity field and
+# the field grids from Zenodo in work/:   cd work && bash ../verification/v_runs.sh Outputs as in results/ (v1_*.txt, v2_poisson.txt, v3_matrix*.txt).
 #
 # V1 B needs the centre dumps of a crossing-off run and the phi0 its log prints; the article used scbr30 (CST maps,
 # machine nominal.mfz, 248.5 deg, dump=scbr30) with phi0 = 5.323369.
 
 # V1 (CPU)
-python3 verification/v1_energy_gain.py C --bin cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin --apfile aperture_fields.bin > v1_C.txt
-python3 verification/v1_energy_gain.py A --bin cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin --apfile aperture_fields.bin --phi0 5.323369 > v1_A.txt
-python3 verification/v1_energy_gain.py B --bin cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin --apfile aperture_fields.bin --phi0 5.323369 --prefix scbr30 > v1_B.txt
+python3 ../verification/v1_energy_gain.py C --bin cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin --apfile aperture_fields.bin > v1_C.txt
+python3 ../verification/v1_energy_gain.py A --bin cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin --apfile aperture_fields.bin --phi0 5.323369 > v1_A.txt
+python3 ../verification/v1_energy_gain.py B --bin cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin --apfile aperture_fields.bin --phi0 5.323369 --prefix scbr30 > v1_B.txt
 
 # V2 (GPU)
 ./v2_poisson > v2_poisson.txt

@@ -15,3 +15,9 @@ constants.h.orig
 *.bak*
 __pycache__/
 .ipynb_checkpoints/
+# work/ is the run folder: only the run inputs in it are tracked
+work/*
+!work/scan_run.py
+!work/aperture_fields.bin
+!work/final_mx.mfz
+!work/*_curved.npz

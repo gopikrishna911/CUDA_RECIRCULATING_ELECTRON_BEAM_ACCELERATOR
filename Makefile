@@ -1,5 +1,6 @@
-# Build the tracker and the verification codes. Run "make" in the repository root; the binaries are written there.
-# Other GPUs: make CUDA_ARCH=sm_89 (the paper used sm_86, RTX A5000, and sm_89, RTX 4060 Laptop).
+# Build the tracker and the verification codes. Run "make" in the repository root; the binaries go to work/, the
+# folder every run starts from. Other GPUs: make CUDA_ARCH=sm_89 (the paper used sm_86, RTX A5000, and sm_89, RTX 4060
+# Laptop).
 
 CUDA_ARCH ?= sm_86
 NVCC      ?= nvcc
@@ -9,21 +10,21 @@ LIB        = src/cavity_field.cu src/magnet.cu src/magnet_fieldmap.cu
 SRC        = src/recirc_tracker.cu $(LIB)
 HDR        = $(wildcard src/*.h src/*.cuh)
 
-recirc_tracker: $(SRC) $(HDR)
+work/recirc_tracker: $(SRC) $(HDR)
 	$(NVCC) $(NVFLAGS) $(SRC) -o $@
 
-verify: v2_poisson v3_magnet_matrix beam_path
+verify: work/v2_poisson work/v3_magnet_matrix work/beam_path
 
-v2_poisson: verification/v2_poisson.cu $(SRC) $(HDR)
+work/v2_poisson: verification/v2_poisson.cu $(SRC) $(HDR)
 	$(NVCC) $(NVFLAGS) -Isrc verification/v2_poisson.cu $(LIB) -o $@
 
-v3_magnet_matrix: verification/v3_magnet_matrix.cpp $(HDR)
+work/v3_magnet_matrix: verification/v3_magnet_matrix.cpp $(HDR)
 	g++ -O2 -std=c++17 -Isrc verification/v3_magnet_matrix.cpp -o $@
 
-beam_path: verification/beam_path.cpp $(HDR)
+work/beam_path: verification/beam_path.cpp $(HDR)
 	g++ -O2 -std=c++17 -Isrc verification/beam_path.cpp -o $@
 
 clean:
-	rm -f recirc_tracker v2_poisson v3_magnet_matrix beam_path
+	rm -f work/recirc_tracker work/v2_poisson work/v3_magnet_matrix work/beam_path
 
 .PHONY: verify clean
