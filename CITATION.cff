@@ -6,6 +6,7 @@ authors:
   - given-names: Gopi
     family-names: Krishna
     affiliation: "Department of Physics, Indian Institute of Technology Roorkee"
+    orcid: "https://orcid.org/0009-0001-8511-8272"
 license: MIT
 repository-code: "https://github.com/gopikrishna911/CUDA_RECIRCULATING_ELECTRON_BEAM_ACCELERATOR"
 version: "1.0.0"
@@ -25,6 +26,7 @@ preferred-citation:
   authors:
     - given-names: Gopi
       family-names: Krishna
+      orcid: "https://orcid.org/0009-0001-8511-8272"
     - given-names: Puneet
       family-names: Jain
     - given-names: Asavari
