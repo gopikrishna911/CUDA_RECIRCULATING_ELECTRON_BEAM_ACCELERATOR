@@ -13,13 +13,13 @@
 #    It must report m2g_e8_5x.mag -> m2g_e8_5x_sh.mag and m3g_e9_0x.mag -> m3g_e9_0x_sh.mag.
 #
 # 2. The R = 60 mm test binary from the current source (B7, last in the file). The main binary is not rebuilt.
-#      cp constants.h constants.h.orig
-#      sed -i -E 's/^([[:space:]]*constexpr[[:space:]]+double[[:space:]]+R[[:space:]]*=[[:space:]]*)0\.030?;/\10.060;/' constants.h
-#      sed -i -E 's/^([[:space:]]*constexpr[[:space:]]+int[[:space:]]+(INJ_Ny|INJ_Nz|CAV_Ny|CAV_Nz)[[:space:]]*=[[:space:]]*)61;/\1121;/' constants.h
-#      diff constants.h.orig constants.h      # exactly five changed lines: R = 0.060; INJ_Ny, INJ_Nz, CAV_Ny, CAV_Nz = 121
-#      nvcc -O3 -std=c++17 -arch=sm_86 --fmad=false --prec-div=true --prec-sqrt=true -DMT_EDGE_DEG=0.0 -DMT_RAP=0.025 -DMT_ZGAP=0.025 -Xcompiler -fopenmp recirc_tracker.cu cavity_field.cu magnet.cu magnet_fieldmap.cu -o recirc_tracker_r60
-#      cp constants.h.orig constants.h
-#      diff constants.h constants.h.orig      # no output = restored
+#      cp src/constants.h src/constants.h.orig
+#      sed -i -E 's/^([[:space:]]*constexpr[[:space:]]+double[[:space:]]+R[[:space:]]*=[[:space:]]*)0\.030?;/\10.060;/' src/constants.h
+#      sed -i -E 's/^([[:space:]]*constexpr[[:space:]]+int[[:space:]]+(INJ_Ny|INJ_Nz|CAV_Ny|CAV_Nz)[[:space:]]*=[[:space:]]*)61;/\1121;/' src/constants.h
+#      diff src/constants.h.orig src/constants.h      # exactly five changed lines: R = 0.060; INJ_Ny, INJ_Nz, CAV_Ny, CAV_Nz = 121
+#      nvcc -O3 -std=c++17 -arch=sm_86 --fmad=false --prec-div=true --prec-sqrt=true -DMT_EDGE_DEG=0.0 -DMT_RAP=0.025 -DMT_ZGAP=0.025 -Xcompiler -fopenmp src/recirc_tracker.cu src/cavity_field.cu src/magnet.cu src/magnet_fieldmap.cu -o recirc_tracker_r60
+#      cp src/constants.h.orig src/constants.h
+#      diff src/constants.h src/constants.h.orig      # no output = restored
 #    When scbr60g starts, its parameter line must still read rdrift=30mm; if it reads 60mm, stop it and tell me.
 # ---------------------------------------------------------------------------
 

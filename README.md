@@ -44,8 +44,8 @@ make verify               # v2_poisson, v3_magnet_matrix, beam_path
 ```
 
 The convergence and tolerance runs use test binaries built from the same source with one setting changed.
-Edit `constants.h` in a copy, build with the Makefile's `nvcc` line and `-o recirc_tracker_<tag>`, and restore
-`constants.h`:
+Edit `src/constants.h` in a copy, build with the Makefile's `nvcc` line and `-o recirc_tracker_<tag>`, and restore
+`src/constants.h`:
 
 | Binary | Change |
 |---|---|
@@ -133,7 +133,7 @@ such as `prodn`, `prodf` and `x248` belong to the earlier CST-map study kept for
 
 | Path | Content |
 |---|---|
-| `recirc_tracker.cu`, `cavity_field.cu`, `magnet.cu`, `magnet_fieldmap.cu`, `*.h`, `*.cuh` | tracker |
+| `src/` | tracker source: `recirc_tracker.cu`, `cavity_field.cu`, `magnet.cu`, `magnet_fieldmap.cu` and the headers |
 | `scan_run.py` | runs a parameter grid through the tracker and ranks the results |
 | `runs/` | run scripts |
 | `analysis/` | post-processing of dumps and logs |
