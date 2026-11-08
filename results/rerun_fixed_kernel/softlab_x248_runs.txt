@@ -1,0 +1,28 @@
+[run] phi=248.5  ... 1436 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         82.35%        71.08%        65.70%        63.07%        61.18%        60.34%        59.24%        57.82%        56.60%        55.06%      9675.3   -4.50  1.49
+
+  written: scan_x248sla_summary.csv
+[run] phi=248.5  ... 1439 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         82.56%        71.66%        66.54%        63.89%        62.25%        61.39%        60.65%        59.18%        58.07%        56.61%      9677.2   -4.53  1.49
+
+  written: scan_x248slb_summary.csv
+[run] phi=248.5  ... 1438 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         82.49%        71.56%        66.36%        63.75%        62.03%        61.18%        60.32%        58.90%        57.75%        56.30%      9676.8   -4.53  1.49
+
+  written: scan_x248slc_summary.csv
+[run] phi=248.5  ... 1437 s
+
+RANKED by cumulative transmission after M9 + pass 10  (ninj=250; charge check in nC)
+  setting                           pass 1   M1 + pass 2   M2 + pass 3   M3 + pass 4   M4 + pass 5   M5 + pass 6   M6 + pass 7   M7 + pass 8   M8 + pass 9  M9 + pass 10   E_out[keV]  M1 slip  charge
+  phi=248.5                         82.52%        71.50%        66.34%        63.73%        62.04%        61.20%        60.41%        59.02%        57.90%        56.41%      9677.3   -4.52  1.49
+
+  written: scan_x248sld_summary.csv
