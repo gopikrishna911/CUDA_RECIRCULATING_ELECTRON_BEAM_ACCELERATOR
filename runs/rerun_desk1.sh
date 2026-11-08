@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# rerun_desk1.sh -- DESKTOP, first. Lab-frame softening rerun of the interaction set (main binary, fixed source).
+# 14 runs, about 6.5 h: x248sle (saves bnew248sl.mfz), the CST-map chain at the selected point (sources for
+# prodnsl_xon), the frozen-baseline phase chains and the baseline sc_hi chain.
+# Needs on the desktop: x248sld and fm1d centre dumps.
+# Run from work/:   bash ../runs/rerun_desk1.sh > rerun_desk1.txt 2>&1
+
+# D1. Baseline at 248.5 deg, round e of the x248sl chain, saving the frozen baseline machine bnew248sl.mfz
+#     (compare it with bnew248.mfz: cmp bnew248.mfz bnew248sl.mfz)
+python3 scan_run.py --tag x248sle --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set drift=0.10800417558332537 --set msave=bnew248sl.mfz --set xsrc=x248sld --set xninj=250 --set xnsrc=5000 --set dump=x248sle --vary phi=248.5
+
+# D2. CST maps (curl-corrected, as used for prodn) at the selected point, 4 rounds from fm1d: sources for prodnsl_xon
+#     (settings as cmpcst; check them against your fm1 lines)
+python3 scan_run.py --tag fmsla --npass 10 --ninj 250 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=final_mx.mfz --set berr1=0.0060 --set berr2=0.0120 --set berr39=0.0090 --set map2r=167.7 --set map3r=170.5 --set mapr=97.2 --set map=m1f_e5_5c.mag --set map2=m2fine_e8_5c.mag --set map3=m3fine_e9_0c.mag --set xsrc=fm1d --set xninj=250 --set xnsrc=5000 --set dump=fmsla --vary phi=251.5
+python3 scan_run.py --tag fmslb --npass 10 --ninj 250 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=final_mx.mfz --set berr1=0.0060 --set berr2=0.0120 --set berr39=0.0090 --set map2r=167.7 --set map3r=170.5 --set mapr=97.2 --set map=m1f_e5_5c.mag --set map2=m2fine_e8_5c.mag --set map3=m3fine_e9_0c.mag --set xsrc=fmsla --set xninj=250 --set xnsrc=5000 --set dump=fmslb --vary phi=251.5
+python3 scan_run.py --tag fmslc --npass 10 --ninj 250 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=final_mx.mfz --set berr1=0.0060 --set berr2=0.0120 --set berr39=0.0090 --set map2r=167.7 --set map3r=170.5 --set mapr=97.2 --set map=m1f_e5_5c.mag --set map2=m2fine_e8_5c.mag --set map3=m3fine_e9_0c.mag --set xsrc=fmslb --set xninj=250 --set xnsrc=5000 --set dump=fmslc --vary phi=251.5
+python3 scan_run.py --tag fmsld --npass 10 --ninj 250 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=final_mx.mfz --set berr1=0.0060 --set berr2=0.0120 --set berr39=0.0090 --set map2r=167.7 --set map3r=170.5 --set mapr=97.2 --set map=m1f_e5_5c.mag --set map2=m2fine_e8_5c.mag --set map3=m3fine_e9_0c.mag --set xsrc=fmslc --set xninj=250 --set xnsrc=5000 --set dump=fmsld --vary phi=251.5
+
+# D3. Frozen baseline machine (bnew248sl.mfz) at 244.5 and 252.5 deg, 3 rounds each from x248sld (Fig. phase)
+python3 scan_run.py --tag t2psl2445a --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=bnew248sl.mfz --set xsrc=x248sld --set xninj=250 --set xnsrc=5000 --set dump=t2psl2445a --vary phi=244.5
+python3 scan_run.py --tag t2psl2445b --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=bnew248sl.mfz --set xsrc=t2psl2445a --set xninj=250 --set xnsrc=5000 --set dump=t2psl2445b --vary phi=244.5
+python3 scan_run.py --tag t2psl2445c --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=bnew248sl.mfz --set xsrc=t2psl2445b --set xninj=250 --set xnsrc=5000 --set dump=t2psl2445c --vary phi=244.5
+python3 scan_run.py --tag t2psl2525a --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=bnew248sl.mfz --set xsrc=x248sld --set xninj=250 --set xnsrc=5000 --set dump=t2psl2525a --vary phi=252.5
+python3 scan_run.py --tag t2psl2525b --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=bnew248sl.mfz --set xsrc=t2psl2525a --set xninj=250 --set xnsrc=5000 --set dump=t2psl2525b --vary phi=252.5
+python3 scan_run.py --tag t2psl2525c --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set mload=bnew248sl.mfz --set xsrc=t2psl2525b --set xninj=250 --set xnsrc=5000 --set dump=t2psl2525c --vary phi=252.5
+
+# D4. Space charge in passes 3-10 too (sc_hi=1), baseline at 248.5 deg, 3 rounds from x248sld. Reference: x248sl
+python3 scan_run.py --tag shi248sla --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set drift=0.10800417558332537 --set sc_hi=1 --set xsrc=x248sld --set xninj=250 --set xnsrc=5000 --set dump=shi248sla --vary phi=248.5
+python3 scan_run.py --tag shi248slb --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set drift=0.10800417558332537 --set sc_hi=1 --set xsrc=shi248sla --set xninj=250 --set xnsrc=5000 --set dump=shi248slb --vary phi=248.5
+python3 scan_run.py --tag shi248slc --npass 10 --ninj 250 --set map=m1g_e5_5x.mag --set mapr=97.2 --set map2=m2g_e8_5x.mag --set map2r=167.7 --set map3=m3g_e9_0x.mag --set map3r=170.5 --set ni=2375 --set ptest=0 --set mexit=1 --set drift=0.10800417558332537 --set sc_hi=1 --set xsrc=shi248slb --set xninj=250 --set xnsrc=5000 --set dump=shi248slc --vary phi=248.5

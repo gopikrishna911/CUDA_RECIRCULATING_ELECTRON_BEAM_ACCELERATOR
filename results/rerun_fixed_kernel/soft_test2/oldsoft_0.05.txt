@@ -1,0 +1,16 @@
+passes [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] | T_rf 9.3094 ns | 1551 steps per bunch | macroparticle charge 0.271 fC | window +-333 mm
+
+ pass  N_centre  KE[keV]  z_rms  zp_rms | dzp_rms  slope_z    dyp_rms  dE_rms | largest source
+                          [mm]  [mrad]  | [mrad]   [mrad/mm]  [mrad]   [keV]  |
+    1   5410687      477   8.21    7.35  |  2.786   +0.3067    1.073   1.253 | pass 9 (0.604 mrad)
+    2   4250911     1433   9.94    4.50  |  1.831   +0.1646    0.473   1.372 | pass 1 (0.500 mrad)
+    3   3671826     2412   4.19    6.63  |  0.414   +0.0779    0.325   1.736 | pass 4 (0.107 mrad)
+    4   3625758     3384   6.78    3.51  |  0.828   +0.1061    0.232   1.595 | pass 5 (0.236 mrad)
+    5   3580513     4356   3.78    5.61  |  0.298   +0.0719    0.218   1.630 | pass 6 (0.093 mrad)
+    6   3572078     5327   6.39    3.01  |  0.485   +0.0652    0.182   1.547 | pass 7 (0.150 mrad)
+    7   3548068     6300   3.37    5.85  |  0.243   +0.0654    0.214   1.378 | pass 6 (0.065 mrad)
+    8   3527163     7273   6.58    2.55  |  0.351   +0.0461    0.117   1.131 | pass 9 (0.121 mrad)
+    9   3505232     8245   2.85    5.76  |  0.179   +0.0547    0.161   0.327 | pass 8 (0.047 mrad)
+   10   3470392     9218   6.03    2.62  |  0.226   +0.0323    0.088   0.506 | pass 9 (0.089 mrad)
+
+written: prodsl_xon_crossing.npz  (slope_z is d(dz')/dz; negative = focusing)

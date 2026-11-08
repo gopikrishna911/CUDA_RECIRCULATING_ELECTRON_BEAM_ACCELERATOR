@@ -1,0 +1,44 @@
+prodg_xon: passes [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 1551 steps per bunch, macroparticle charge 0.271 fC
+
+mean kicks (mrad): pass, vertical dz', horizontal dy'
+   1  +0.045  +0.398
+   2  +0.037  +0.270
+   3  -0.008  +0.122
+   4  -0.024  +0.133
+   5  +0.001  +0.023
+   6  -0.014  +0.077
+   7  -0.004  +0.006
+   8  +0.007  +0.015
+   9  -0.000  -0.029
+  10  -0.000  -0.007
+
+test pass 1: source, angle (deg), 1-bt*bs*cos, Q_j (nC), rms kick (mrad), per nC
+    2   170.0   1.813   1.1665   0.587     0.503
+    3    27.9   0.255   1.0285   0.135     0.131
+    4   134.0   1.589   1.0167   0.387     0.381
+    5    64.0   0.627   1.0053   0.168     0.167
+    6    98.0   1.119   1.0034   0.238     0.237
+    7   100.0   1.149   1.0002   0.262     0.262
+    8    62.0   0.599   0.9943   0.167     0.168
+    9   136.0   1.615   0.9884   0.377     0.382
+   10    26.0   0.232   0.9805   0.136     0.139
+  sum 2.46 mrad, combined 2.36 mrad, quadrature 0.92 mrad; correlation with 1-bt*bs*cos 0.96 per unit charge (0.92 for the kick itself)
+  largest source: pass 2 (0.587 mrad), next pass 4 (0.387 mrad)
+  check: per-source kicks summed particle by particle, rms 2.36 mrad
+  pass 2: 0.59 mrad, 24% of the sum; passes 2, 4 and 9: 55%
+  gating k=2 (meeting pass 1: 3, 5, 7, 9): 38% of the sum; rms of their summed kick 40% of all sources summed
+  gating k=3 (meeting pass 1: 4, 7, 10): 32% of the sum; rms of their summed kick 32% of all sources summed
+  gating k=5 (meeting pass 1: 6): 10% of the sum; rms of their summed kick 10% of all sources summed
+
+test pass 2: source, angle (deg), 1-bt*bs*cos, Q_j (nC), rms kick (mrad), per nC
+    1   170.0   1.813   1.4637   0.490     0.335
+    3   162.0   1.904   1.0285   0.445     0.433
+    4    36.1   0.227   1.0167   0.038     0.037
+    5   126.0   1.564   1.0053   0.180     0.179
+    6    72.0   0.703   1.0034   0.072     0.072
+    7    90.0   0.999   1.0002   0.109     0.109
+    8   108.0   1.298   0.9943   0.112     0.113
+    9    54.0   0.433   0.9884   0.066     0.067
+   10   144.0   1.780   0.9805   0.165     0.168
+  sum 1.68 mrad, combined 1.58 mrad, quadrature 0.73 mrad; correlation with 1-bt*bs*cos 0.82 per unit charge (0.78 for the kick itself)
+  largest source: pass 1 (0.490 mrad), next pass 3 (0.445 mrad)

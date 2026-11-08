@@ -53,7 +53,7 @@ def to_global(rows, azim, k, trf):
     r0 = rc - v * trel[:, None]                                  # where the particle is at t=0
     return r0, v, g, trel
 
-def impulse(r0t, vt, tlo, thi, r0s, vs, qs, soft):
+def impulse(r0t, vt, tlo, thi, r0s, vs, qs, soft, soft_lab=False):
     """Momentum kick [kg m/s] on electrons (r0t, vt, window [tlo,thi]) from source charges
     qs [C] at (r0s, vs). Straight lines; exact uniform-velocity fields; closed-form time
     integral of R(t)/Q(t)^1.5 with Q quadratic in t."""
@@ -64,7 +64,8 @@ def impulse(r0t, vt, tlo, thi, r0s, vs, qs, soft):
     # G = (1-b^2) I + b b^T  ->  x^T G y = (1-b^2) x.y + (b.x)(b.y)
     def gform(x, y):
         return (1 - bs2)[None, :] * (x * y).sum(2) + (x * bs[None]).sum(2) * (y * bs[None]).sum(2)
-    a = gform(w, w); b = gform(w, R0); c = gform(R0, R0) + soft ** 2
+    a = gform(w, w); b = gform(w, R0)
+    c = gform(R0, R0) + soft ** 2 * ((1 - bs2)[None, :] if soft_lab else 1.0)
     D = a * c - b * b
     def prim(tt):
         Q = a * tt ** 2 + 2 * b * tt + c
@@ -91,6 +92,7 @@ def main():
     ap.add_argument("--ntest", type=int, default=2000, help="test particles sampled per pass")
     ap.add_argument("--nsrc", type=int, default=20000, help="source macroparticles sampled per pass")
     ap.add_argument("--soft", type=float, default=0.5e-3, help="softening length [m]")
+    ap.add_argument("--soft-lab", action="store_true", help="softening soft**2 (1-b_s^2): soft transverse in the lab for every source (default: soft**2, i.e. gamma_s*soft transverse)")
     ap.add_argument("--chunk", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=1)
     a = ap.parse_args()
@@ -130,7 +132,7 @@ def main():
             if j == k: continue
             rs, vs, qs = src[j]; acc = np.zeros((m, 3))
             for s0 in range(0, len(rs), a.chunk):
-                acc += impulse(r0t, vt, tlo, thi, rs[s0:s0 + a.chunk], vs[s0:s0 + a.chunk], qs[s0:s0 + a.chunk], a.soft)
+                acc += impulse(r0t, vt, tlo, thi, rs[s0:s0 + a.chunk], vs[s0:s0 + a.chunk], qs[s0:s0 + a.chunk], a.soft, a.soft_lab)
             dp_by[j] = acc
         dp = sum(dp_by.values())
         p = gt * ME * speed

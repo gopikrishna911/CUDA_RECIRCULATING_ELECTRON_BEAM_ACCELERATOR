@@ -35,5 +35,5 @@ b0878c0b4e7b36ad190e600949635191  m2fine_e8_5c.mag
 f816d7a3df0e5434136bf2b6f2405e58  m1c2_e5_5.mag
 4985ba8dd409636fd05ebb87c75a546d  m1fine2_e5_5.mag
 c3254fd441d8f136d82a9a9dff2ae3d0  cavity_field_ap20.0_pipe25.0_pat10-18_ICclosed.bin
-e61e5f1059854b014016704c39c44dc6  logs.tgz
+4de6a885c49131ed38e5ada6d28f8bb0  logs.tgz
 ```

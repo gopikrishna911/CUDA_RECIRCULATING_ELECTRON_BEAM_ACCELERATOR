@@ -74,7 +74,7 @@ def kicks(a):
                 sl = slice(t0, t0 + a.tchunk)
                 for s0 in range(0, len(rs), a.chunk):
                     dp[sl] += cd.impulse(r0t[sl], vt[sl], tlo[sl], thi[sl], rs[s0:s0 + a.chunk],
-                                         vs[s0:s0 + a.chunk], qs[s0:s0 + a.chunk], a.soft)
+                                         vs[s0:s0 + a.chunk], qs[s0:s0 + a.chunk], a.soft, a.soft_lab)
         p = gt * cd.ME * speed
         vhat = vt / speed[:, None]
         yhat = np.cross(np.array([0.0, 0.0, 1.0]), vhat)
@@ -127,6 +127,7 @@ def main():
     ap.add_argument("--ntest", type=int, default=5000, help="test particles per pass")
     ap.add_argument("--nsrc", type=int, default=5000, help="source particles per pass (the tracker uses 5000)")
     ap.add_argument("--soft", type=float, default=0.5e-3, help="softening length [m]")
+    ap.add_argument("--soft-lab", action="store_true", help="softening soft**2 (1-b_s^2): soft transverse in the lab for every source (default: soft**2, i.e. gamma_s*soft transverse)")
     ap.add_argument("--nslice", type=int, default=10, help="equal-population time slices")
     ap.add_argument("--chunk", type=int, default=2000, help="sources per impulse call")
     ap.add_argument("--tchunk", type=int, default=1000, help="test particles per impulse call")

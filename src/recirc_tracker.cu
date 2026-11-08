@@ -329,7 +329,7 @@ __host__ __device__ inline void xkick_sum(const float* xs,int xn,float r0x,float
         float sh=(om*(wx*Rx+wy*Ry+wz*Rz)+bw*bR)/a;
         float Px=Rx-sh*wx, Py=Ry-sh*wy, Pz=Rz-sh*wz;
         float bP=bsx*Px+bsy*Py+bsz*Pz;
-        float cp=om*(Px*Px+Py*Py+Pz*Pz)+bP*bP+XK_SOFT2;
+        float cp=om*(Px*Px+Py*Py+Pz*Pz+XK_SOFT2)+bP*bP;
         float uh=thi+sh, ul=tlo+sh;
         float qh=sqrtf(a*uh*uh+cp), ql=sqrtf(a*ul*ul+cp);
         float c1=(uh/qh-ul/ql)/cp, c2=(1.0f/qh-1.0f/ql)/a;

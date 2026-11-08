@@ -27,6 +27,8 @@ The cavity field is computed with the eigenmode solver
   curved-frame field models; CST maps are used only as a comparison.
 - **Interpass interaction.** At the cavity centre, each pass is kicked by the bunches of the other passes that
   cross it. The kick is computed from the centre dumps of the previous round and iterated to a steady state.
+  Close encounters are softened by 0.5 mm in each source's rest frame, which is 0.5 mm transverse in the
+  laboratory for every pass.
 
 ## Requirements
 
@@ -96,8 +98,18 @@ the mean of b and c.
 
 ## Reproducing the results
 
+Every result with the interpass interaction on comes from the `softlab_*_runs.sh` and `rerun_*` scripts, which repeat those runs with the
+softening above (tags with `sl`; outputs in `results/rerun_fixed_kernel/`). From the older scripts, the article
+uses the runs without the interaction; their interaction-on runs (tags with `g`) are superseded.
+
 | Script (`runs/`) | Content |
 |---|---|
+| `softlab_fgm_runs.sh`, `softlab_x248_runs.sh` | base chains with the interaction: selected point `fgsl` a-d and baseline `x248sl` a-d; their last rounds are the sources of the other rerun scripts |
+| `rerun_desk1.sh` | CST-map chain `fmsl`, round e of the baseline chain (`x248sle`), space charge in passes 3-10 on the baseline (`shi248sl`), frozen baseline at 244.5 and 252.5 deg (`t2psl`) |
+| `rerun_prod.sh` | production with the interaction: `prodsl_xon` (models) and `prodnsl_xon` (CST maps) |
+| `rerun_desk2.sh` | selected point with the interaction: tolerances, M2 and M3-M9 field scans, gated gun, lens-only kick, space charge in passes 3-10, beam current |
+| `rerun_lap.sh` | baseline with the interaction: iteration and sources, window, re-closed phase scan, pole angles, solenoid, gun emittance, beam current |
+| `rerun_cpu.sh` | post-processing of the rerun dumps (`--soft-lab`), per-source numbers, softening test |
 | `production_runs.sh` | selected operating point: the converged `fgm` chain and the production pair `prodg_xon` / `prodg_xoff` |
 | `blockAg_runs.sh` | field models against CST maps at the selected point; tolerances (magnet fields, RF amplitude and phase, gun voltage); M2 and M3-M9 field scans |
 | `blockBg_runs.sh` | sleeve-end field, aperture lenses off, gated gun, lens-only kick, space charge in passes 3-10, beam current, space-charge wall |
@@ -110,6 +122,7 @@ the mean of b and c.
 | `extra_runs.sh` | sleeve-end field at the selected point, shared map on CST maps, last two rounds of `shi248g` |
 | `analysis_commands.sh` | kick, kick split, emittance and lost-power post-processing |
 | `../verification/v_runs.sh` | verification V1-V3 |
+| `../verification/harness/run_harness.sh` | implementation test of the interpass kick: the tracker's kick code against `analysis/crossing_dump.py`, particle by particle |
 
 `results/` holds the outputs: the `*_runs.txt` files with the ranked table of every run, the post-processing
 outputs, and `scan_*_summary.csv` for every tag. The field-model runs are those in the scripts above; tags
@@ -149,8 +162,7 @@ such as `prodn`, `prodf` and `x248` belong to the earlier CST-map study kept for
 
 If you use this code, please cite the article and the software (`CITATION.cff`):
 
-G. Krishna, P. Jain and A. Dhavale, "Start-to-end beam dynamics of a ten-pass Rhodotron with realistic
-recirculation-magnet fields and interpass bunch interactions", submitted to Physical Review Accelerators and
+G. Krishna, P. Jain and A. Dhavale, "", submitted to Physical Review Accelerators and
 Beams.
 
 ## License
