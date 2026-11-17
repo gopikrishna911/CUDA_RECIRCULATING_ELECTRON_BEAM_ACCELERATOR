@@ -1,0 +1,22 @@
+[xsrc] prodsl_xon: 10 centre dumps | source macroparticle charge 0.271 fC (xninj=3550) | up to 5000 sources per pass | path +-333 mm
+  [xsrc] pass 1: 5410687 centre records, 5000 used as sources
+  [xsrc] pass 2: 4250911 centre records, 5000 used as sources
+  [xsrc] pass 3: 3671826 centre records, 5000 used as sources
+  [xsrc] pass 4: 3625758 centre records, 5000 used as sources
+  [xsrc] pass 5: 3580513 centre records, 5000 used as sources
+  [xsrc] pass 6: 3572078 centre records, 5000 used as sources
+  [xsrc] pass 7: 3548068 centre records, 5000 used as sources
+  [xsrc] pass 8: 3527163 centre records, 5000 used as sources
+  [xsrc] pass 9: 3505232 centre records, 5000 used as sources
+  [xsrc] pass 10: 3470392 centre records, 5000 used as sources
+  [xsrc] pass 1: 1551 particles kicked by 45000 sources of the other passes | rms dz' 1.724 mrad, dy' 0.817 mrad
+  [xsrc] pass 1: 5410687 particles kicked by 45000 sources of the other passes | rms dz' 2.761 mrad, dy' 1.137 mrad
+  [xsrc] pass 2: 4254597 particles kicked by 45000 sources of the other passes | rms dz' 1.859 mrad, dy' 0.529 mrad
+  [xsrc] pass 3: 3681092 particles kicked by 45000 sources of the other passes | rms dz' 0.426 mrad, dy' 0.352 mrad
+  [xsrc] pass 4: 3634931 particles kicked by 45000 sources of the other passes | rms dz' 0.830 mrad, dy' 0.266 mrad
+  [xsrc] pass 5: 3589971 particles kicked by 45000 sources of the other passes | rms dz' 0.302 mrad, dy' 0.225 mrad
+  [xsrc] pass 6: 3581541 particles kicked by 45000 sources of the other passes | rms dz' 0.501 mrad, dy' 0.213 mrad
+  [xsrc] pass 7: 3557421 particles kicked by 45000 sources of the other passes | rms dz' 0.247 mrad, dy' 0.225 mrad
+  [xsrc] pass 8: 3536223 particles kicked by 45000 sources of the other passes | rms dz' 0.355 mrad, dy' 0.122 mrad
+  [xsrc] pass 9: 3514130 particles kicked by 45000 sources of the other passes | rms dz' 0.188 mrad, dy' 0.170 mrad
+  [xsrc] pass 10: 3480451 particles kicked by 45000 sources of the other passes | rms dz' 0.231 mrad, dy' 0.089 mrad

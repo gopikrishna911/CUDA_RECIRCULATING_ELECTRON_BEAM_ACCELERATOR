@@ -1,0 +1,8 @@
+prodsl_xon: passes [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] | 1551 steps per bunch | macroparticle charge 0.271 fC | window +-333 mm | 5000 sources per pass | lab-frame softening 0.5 mm
+
+ pass  ntest  dz' rms   dy' rms | exit offset, distributed - thin [mm] |  lost in the 20 mm bore,
+               [mrad]   [mrad]  |  z rms    z max    y rms    y max    |  % of the pass: thin  distributed
+    1   20000   2.775    1.082  |   0.031   0.096    0.027   0.135   |               11.00   10.93
+        lost only with the thin kick 0.11%, only with the distributed force 0.03%, before the centre plane 0.03%
+    2   20000   1.853    0.456  |   0.029   0.066    0.008   0.058   |                4.21    4.21
+        lost only with the thin kick 0.04%, only with the distributed force 0.04%, before the centre plane 0.03%
