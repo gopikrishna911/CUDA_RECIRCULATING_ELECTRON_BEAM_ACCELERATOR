@@ -68,6 +68,7 @@ __constant__ ApTab c_ap;
 #include "magnet_fieldmap.cuh"
 #include <cuda_runtime.h>
 #include <curand_kernel.h>
+#include <cufft.h>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -150,6 +151,9 @@ static int    g_xlin = 0;             // xlin=1: apply only the linear (lens) pa
                                       // fitted per pass from the same sources; 0 = full kick
 static int    g_xevery = 1;           // xevery=k: the gun fires every k-th RF period (gated injection), so
                                       // only passes k, 2k, ... apart cross the centre together. 1 = CW.
+static int    g_xmode = 0;            // xmode=: field of the other passes' bunches. 0 = point charges (xnsrc
+                                      // sampled sources, xkick_sum); 1 = one rigid 3D Gaussian per pass;
+                                      // 2 = Poisson solve per pass in its rest frame. 1 and 2 use all records.
 
 /* Frozen machine (msave= / mload=). Normally every magnet is closed on the beam that
  * arrives: its drift from the real transit, its radius from the drift, and its field
@@ -434,6 +438,105 @@ __global__ void env_kernel(const P* p,int n,double* s2,int* cnt,int nbin,double 
 
 //============================ push (everything) =============================
 // counters: 0 exit, 1 reflected, 2 lost pre-cavity pipe, 3 lost bore, 4 lost other
+/* xmode=1,2 (device part) -------------------------------------------------------------------
+ * The other passes' bunches as one smooth field each, built in xfield_load() from ALL their
+ * centre records. Each bunch moves rigidly with its mean velocity bs. In its rest frame (axes
+ * n1 along bs, e2 horizontal, e3 towards the cavity axis; lengths along n1 times gamma) the
+ * field is electrostatic: xmode=1 is the exact field of a 3D Gaussian with the bunch's centroid
+ * and covariance; xmode=2 is -grad phi' of a Poisson solve of the deposited records (a fine grid
+ * around the bunch, a coarse grid over every test path, the field of the total charge beyond).
+ * Lab field: E_par = E'_par, E_perp = gamma E'_perp, B = bs x E / c. Path, window and force are
+ * those of xkick_sum -- the integral over tau of (1 - bt.bs) E + bs (bt.E) -- here by composite
+ * Gauss-Legendre in tau. */
+#define XF_NT   192          /* nodes on the path: 32 panels x 6-point Gauss-Legendre */
+#define XF_NLAM 96           /* xmode=1: nodes of the lambda integral, trapezoid in ln(lambda) */
+struct XFDev {
+    double rb[3], bs[3];                  /* centroid at tau = 0 [m] (cavity frame), mean velocity / c */
+    double n1[3], e2[3], e3[3], gam;      /* rest-frame axes and gamma of bs */
+    double qK;                            /* q/(4 pi eps0) of the whole bunch [V m] */
+    float  R[9], s2[3];                   /* xmode=1: principal axes (rows, in n1,e2,e3) and 2 sigma^2 [m^2] */
+    int    nf[3], nc[3];                  /* xmode=2: nodes of the fine and the coarse grid */
+    double hf[3], hc[3], af[3], ac[3];    /* node spacing and half-width [m, rest frame], grids centred on rb */
+    const float* Ef; const float* Ec;     /* E' [V/m] at the nodes, 3 floats per node, last index fastest */
+};
+__constant__ double c_xf_u[XF_NT], c_xf_w[XF_NT];      /* Gauss-Legendre nodes and weights on [0,1] */
+
+/* xmode=1: E' / qK of the Gaussian at rest-frame position X. Exact integral form in
+ * principal-axis coordinates Y = R X:
+ * E_i = 1/sqrt(pi) int_0^inf 2 Y_i/(l+2s_i^2) exp(-sum Y_j^2/(l+2s_j^2)) / sqrt(prod(l+2s_j^2)) dl. */
+__device__ inline void xf_gauss(const XFDev& s,float X0,float X1,float X2,float* E){
+    const float* R=s.R;
+    float Y0=R[0]*X0+R[1]*X1+R[2]*X2, Y1=R[3]*X0+R[4]*X1+R[5]*X2, Y2=R[6]*X0+R[7]*X1+R[8]*X2;
+    float smin=fminf(s.s2[0],fminf(s.s2[1],s.s2[2])), smax=fmaxf(s.s2[0],fmaxf(s.s2[1],s.s2[2]));
+    float lo=logf(smin*1e-4f), hi=logf(4.0f*(Y0*Y0+Y1*Y1+Y2*Y2+smax)*1e4f), h=(hi-lo)/(float)(XF_NLAM-1);
+    float a0=0.0f, a1=0.0f, a2=0.0f;
+    for(int k=0;k<XF_NLAM;k++){
+        float lam=expf(lo+k*h), d0=lam+s.s2[0], d1=lam+s.s2[1], d2=lam+s.s2[2];
+        float ex=expf(-(Y0*Y0/d0+Y1*Y1/d1+Y2*Y2/d2))*lam/sqrtf(d0*d1*d2);
+        if(k==0||k==XF_NLAM-1) ex*=0.5f;
+        a0+=ex/d0; a1+=ex/d1; a2+=ex/d2;
+    }
+    float f=2.0f*h/sqrtf((float)PI);
+    a0*=f*Y0; a1*=f*Y1; a2*=f*Y2;
+    E[0]=R[0]*a0+R[3]*a1+R[6]*a2; E[1]=R[1]*a0+R[4]*a1+R[7]*a2; E[2]=R[2]*a0+R[5]*a1+R[8]*a2;
+}
+/* xmode=2: trilinear E' from a grid centred on the bunch; false if X is not inside it. */
+__device__ inline bool xf_tri(const float* G,const int* n,const double* h,const double* a,
+                              double X0,double X1,double X2,float* E){
+    if(fabs(X0)>=a[0]-1.01*h[0] || fabs(X1)>=a[1]-1.01*h[1] || fabs(X2)>=a[2]-1.01*h[2]) return false;
+    double u0=(X0+a[0])/h[0], u1=(X1+a[1])/h[1], u2=(X2+a[2])/h[2];
+    int i0=min(max((int)floor(u0),0),n[0]-2), i1=min(max((int)floor(u1),0),n[1]-2), i2=min(max((int)floor(u2),0),n[2]-2);
+    float f0=(float)(u0-i0), f1=(float)(u1-i1), f2=(float)(u2-i2);
+    E[0]=0.0f; E[1]=0.0f; E[2]=0.0f;
+    for(int c=0;c<8;c++){
+        int d0=(c>>2)&1, d1=(c>>1)&1, d2=c&1;
+        float w=(d0?f0:1.0f-f0)*(d1?f1:1.0f-f1)*(d2?f2:1.0f-f2);
+        const float* g=G+3*(((size_t)(i0+d0)*n[1]+(i1+d1))*n[2]+(i2+d2));
+        E[0]+=w*g[0]; E[1]+=w*g[1]; E[2]+=w*g[2];
+    }
+    return true;
+}
+__device__ inline void xf_field(const XFDev& s,int xmode,double X0,double X1,double X2,double* E){
+    float e[3];
+    if(xmode==1){ xf_gauss(s,(float)X0,(float)X1,(float)X2,e); E[0]=s.qK*e[0]; E[1]=s.qK*e[1]; E[2]=s.qK*e[2]; return; }
+    if(xf_tri(s.Ef,s.nf,s.hf,s.af,X0,X1,X2,e) || xf_tri(s.Ec,s.nc,s.hc,s.ac,X0,X1,X2,e)){
+        E[0]=e[0]; E[1]=e[1]; E[2]=e[2]; return; }
+    double r2=X0*X0+X1*X1+X2*X2, f=s.qK/(r2*sqrt(r2));                 /* beyond the coarse grid */
+    E[0]=f*X0; E[1]=f*X1; E[2]=f*X2;
+}
+/* Kick on one particle at its centre crossing (time tc, position yc, zc and u in the pass
+ * frame), from the xfn bunches in xf: delta u in the pass frame, as in the xmode=0 block. */
+__device__ __noinline__ void xfield_kick(const XFDev* xf,int xfn,int xmode,double xazim,double xtshift,double xwin,
+        double tc,double yc,double zc,double ux,double uy,double uz,double* dux,double* duy,double* duz){
+    double ca=cos(xazim), sa=sin(xazim), gu=boris_gamma(ux,uy,uz)*vel_c;
+    double blx=ux/gu, bly=uy/gu, blz=uz/gu;
+    double b0=blx*ca-bly*sa, b1=blx*sa+bly*ca, b2=blz;                 /* beta, cavity frame */
+    double tau=vel_c*(tc-xtshift), bm=sqrt(b0*b0+b1*b1+b2*b2);
+    double r0=-yc*sa-b0*tau, r1=yc*ca-b1*tau, r2=zc-b2*tau;            /* position at tau = 0 */
+    double tlo=tau-xwin/bm, L=2.0*xwin/bm;
+    double F0=0.0, F1=0.0, F2=0.0;
+    for(int j=0;j<xfn;j++){
+        const XFDev& s=xf[j];
+        double bb=b0*s.bs[0]+b1*s.bs[1]+b2*s.bs[2];
+        double p0=r0-s.rb[0], p1=r1-s.rb[1], p2=r2-s.rb[2], w0=b0-s.bs[0], w1=b1-s.bs[1], w2=b2-s.bs[2];
+        for(int k=0;k<XF_NT;k++){
+            double tk=tlo+L*c_xf_u[k];
+            double d0=p0+w0*tk, d1=p1+w1*tk, d2=p2+w2*tk;               /* test particle minus centroid */
+            double X0=s.gam*(d0*s.n1[0]+d1*s.n1[1]+d2*s.n1[2]);
+            double X1=d0*s.e2[0]+d1*s.e2[1]+d2*s.e2[2], X2=d0*s.e3[0]+d1*s.e3[1]+d2*s.e3[2];
+            double Er[3]; xf_field(s,xmode,X0,X1,X2,Er);
+            double E0=Er[0]*s.n1[0]+s.gam*(Er[1]*s.e2[0]+Er[2]*s.e3[0]);
+            double E1=Er[0]*s.n1[1]+s.gam*(Er[1]*s.e2[1]+Er[2]*s.e3[1]);
+            double E2=Er[0]*s.n1[2]+s.gam*(Er[1]*s.e2[2]+Er[2]*s.e3[2]);
+            double bE=b0*E0+b1*E1+b2*E2, wk=L*c_xf_w[k];
+            F0+=wk*((1.0-bb)*E0+s.bs[0]*bE); F1+=wk*((1.0-bb)*E1+s.bs[1]*bE); F2+=wk*((1.0-bb)*E2+s.bs[2]*bE);
+        }
+    }
+    double kq=e_chg/(vel_c*m_e);                                       /* volts -> delta u [m/s] */
+    *dux=kq*(F0*ca+F1*sa); *duy=kq*(-F0*sa+F1*ca); *duz=kq*F2;         /* back to the pass frame */
+}
+/* xmode=1,2 (device part end) */
+
 __global__ void push_all(P* p,int n,CavityHandle h,double t_glob,double xcav,
                          const double* SB,const double* SD,double NIt,
                          const double* Ex,const double* Ey,const double* Ez,
@@ -445,7 +548,8 @@ __global__ void push_all(P* p,int n,CavityHandle h,double t_glob,double xcav,
                          double* sum_tmid,int* n_tmid,CenRec* cen,int* cen_n,int cencap,
                          const float* xs,int xn,double xazim,double xtshift,double xwin,
                          double* xk_s2,int* xk_n,
-                         int xlin,double l0,double l1,double l2,double l3,double l4,double l5){
+                         int xlin,double l0,double l1,double l2,double l3,double l4,double l5,
+                         const XFDev* xf,int xfn,int xmode){
     int t=blockIdx.x*blockDim.x+threadIdx.x; if(t>=n||!p[t].alive) return;
     P q=p[t]; double x_old=q.x, y_old=q.y, z_old=q.z;
     double ex,ey,ez,bx,by,bz, sbx,sby,sbz;
@@ -476,6 +580,15 @@ __global__ void push_all(P* p,int n,CavityHandle h,double t_glob,double xcav,
                  int ic=atomicAdd(cen_n,1);
                  if(ic<cencap){ CenRec c; c.t=t_glob+fc*dt; c.y=y_old+fc*(q.y-y_old); c.z=z_old+fc*(q.z-z_old);
                                 c.ux=q.ux; c.uy=q.uy; c.uz=q.uz; cen[ic]=c; } }
+        if(xfn>0){        /* xmode=1,2: the same kick, from one smooth field per other pass (xfield_kick) */
+            double dk=q.x-x_old, fk=(dk!=0.0)?(xcav-x_old)/dk:0.0;
+            double yc=y_old+fk*(q.y-y_old), zc=z_old+fk*(q.z-z_old);
+            double dux,duy,duz;
+            xfield_kick(xf,xfn,xmode,xazim,xtshift,xwin,t_glob+fk*dt,yc,zc,q.ux,q.uy,q.uz,&dux,&duy,&duz);
+            q.ux+=dux; q.uy+=duy; q.uz+=duz;
+            if(xk_s2){ double um=sqrt(q.ux*q.ux+q.uy*q.uy+q.uz*q.uz);
+                       atomicAdd(xk_s2,(duz/um)*(duz/um)); atomicAdd(xk_s2+1,(duy/um)*(duy/um)); atomicAdd(xk_n,1); }
+        }
         if(xs && xn>0){   /* xsrc=: kick from the other passes' bunches, at the centre plane */
             double dk=q.x-x_old, fk=(dk!=0.0)?(xcav-x_old)/dk:0.0;
             double yc=y_old+fk*(q.y-y_old), zc=z_old+fk*(q.z-z_old);
@@ -607,8 +720,8 @@ static void xsrc_load(){
     g_xs_tref = tcnt? tsum/tcnt : 0.0;
     const int Wst=(int)(T_60/dt);
     const double qmac=I_PEAK*T_60/((double)g_xninj*Wst), K4=1.0/(4.0*PI*permt);
-    printf("[xsrc] %s: %d centre dumps | source macroparticle charge %.3f fC (xninj=%d) | up to %d sources per pass | path +-%.0f mm\n",
-           g_xsrc,nfiles,qmac*1e15,g_xninj,g_xnsrc,g_xwin*1e3);
+    printf("[xsrc] %s: %d centre dumps | source macroparticle charge %.3f fC (xninj=%d) | up to %d sources per pass | path +-%.0f mm | xmode %d\n",
+           g_xsrc,nfiles,qmac*1e15,g_xninj,g_xnsrc,g_xwin*1e3,g_xmode);
     if(g_xevery>1) printf("[xsrc] gun fires every %d RF periods: only passes %d apart cross the centre together\n",g_xevery,g_xevery);
     unsigned long long st=1ULL;
     for(int j=1;j<=10;j++){
@@ -631,12 +744,15 @@ static void xsrc_load(){
             S[0]=(float)(-y*sa-bx*tau); S[1]=(float)(y*ca-by*tau); S[2]=(float)(z-bz*tau);
             S[3]=(float)bx; S[4]=(float)by; S[5]=(float)bz; S[6]=(float)(qs*(1.0-b2)*K4); S[7]=(float)b2;
         }
-        printf("  [xsrc] pass %d: %d centre records, %d used as sources\n",j,n,m);
+        printf("  [xsrc] pass %d: %d centre records, %d used as sources\n",j,n,g_xmode? n : m);
     }
 }
-struct XKick { float* d=NULL; int n=0; double tshift=0.0; double* s2=NULL; int* cnt=NULL; int lin=0; double c[6]={0,0,0,0,0,0}; };
+struct XKick { float* d=NULL; int n=0; double tshift=0.0; double* s2=NULL; int* cnt=NULL; int lin=0; double c[6]={0,0,0,0,0,0};
+               XFDev* xf=NULL; int xfn=0; int xrec=0; };     /* xf, xfn, xrec: xmode=1,2 */
+static void xfield_begin(XKick& x,int pass);
 static XKick xkick_begin(int pass){                 /* upload every pass's sources except this one */
     XKick x; if(!g_xsrc[0]) return x;
+    if(g_xmode){ xfield_begin(x,pass); return x; }  /* xmode=1,2: the other passes' smooth fields instead */
     std::vector<float> buf;
     for(int j=1;j<=10;j++) if(j!=pass && (j-pass)%g_xevery==0) buf.insert(buf.end(),g_xs[j].begin(),g_xs[j].end());
     x.n=(int)(buf.size()/8); x.tshift=(pass-1)*RF_PERIOD+g_xs_tref;
@@ -673,14 +789,284 @@ static XKick xkick_begin(int pass){                 /* upload every pass's sourc
     return x;
 }
 static void xkick_end(XKick& x,int pass){
-    if(!x.d) return;
+    if(!x.d && !x.xf) return;
     double s2[2]={0,0}; int c=0;
     CK(cudaMemcpy(s2,x.s2,2*sizeof(double),cudaMemcpyDeviceToHost));
     CK(cudaMemcpy(&c,x.cnt,sizeof(int),cudaMemcpyDeviceToHost));
     printf("  [xsrc] pass %d: %d particles kicked by %d sources of the other passes | rms dz' %.3f mrad, dy' %.3f mrad\n",
-           pass,c,x.n,c? sqrt(s2[0]/c)*1e3 : 0.0, c? sqrt(s2[1]/c)*1e3 : 0.0);
+           pass,c,x.xf? x.xrec : x.n,c? sqrt(s2[0]/c)*1e3 : 0.0, c? sqrt(s2[1]/c)*1e3 : 0.0);
     cudaFree(x.d); cudaFree(x.s2); cudaFree(x.cnt); x.d=NULL; x.s2=NULL; x.cnt=NULL;
+    if(x.xf){ cudaFree(x.xf); x.xf=NULL; x.xfn=0; }
 }
+
+/* xmode=1,2 (host part) ---------------------------------------------------------------------
+ * xfield_load() reads the same centre dumps as xsrc_load() (same tref, source charge qmac,
+ * rotation to the cavity frame and projection to tau = 0) and builds, for every pass, its
+ * whole bunch as one field model from ALL its records:
+ *   xmode=1  centroid rb, mean velocity bs and the covariance of the tau = 0 positions in the
+ *            rest frame of bs; principal axes and rms sizes of that covariance.
+ *   xmode=2  the records deposited (cloud-in-cell) on a fine rest-frame grid, 96 x 100 x 100
+ *            nodes over +-5 rms bunch lengths and +-25 mm, and on a coarse grid, 128 x 256 x 40
+ *            nodes, that holds the bunch and the ends of every test path of the other passes;
+ *            Poisson's equation with open boundaries (FFT on the doubled grid with the
+ *            cell-integrated Green's function, cuFFT); E' = -grad phi' at the nodes (central
+ *            differences, one-sided at the faces). Records outside the fine grid enter it
+ *            through a coarse solve of those records alone, added at its nodes. */
+#define XF_FINE0 96
+#define XF_FINE1 100
+#define XF_FINE2 100
+#define XF_FINE_SIG 5.0
+#define XF_FINE_TR 25e-3
+#define XF_CRS0 128
+#define XF_CRS1 256
+#define XF_CRS2 40
+#define CF(c) do{ cufftResult r_=(c); if(r_!=CUFFT_SUCCESS){printf("CUFFT err %d @%d\n",(int)r_,__LINE__);exit(1);} }while(0)
+static XFDev g_xfh[11];               /* per source pass: its field model (device pointers inside) */
+static int   g_xfrows[11];            /* records of each pass */
+
+/* Antiderivative of 1/r: d3F/dxdydz = 1/sqrt(x^2+y^2+z^2). Never called at a zero coordinate. */
+static double xf_F(double x,double y,double z){
+    double r=sqrt(x*x+y*y+z*z);
+    double lx= x>0? log(x+r) : log((y*y+z*z)/(r-x));
+    double ly= y>0? log(y+r) : log((x*x+z*z)/(r-y));
+    double lz= z>0? log(z+r) : log((x*x+y*y)/(r-z));
+    return y*z*lx+x*z*ly+x*y*lz-0.5*x*x*atan(y*z/(x*r))-0.5*y*y*atan(x*z/(y*r))-0.5*z*z*atan(x*y/(z*r));
+}
+__global__ void xf_cmul(cufftDoubleComplex* a,const cufftDoubleComplex* b,size_t n,double s){
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x; if(i>=n) return;
+    double re=a[i].x*b[i].x-a[i].y*b[i].y, im=a[i].x*b[i].y+a[i].y*b[i].x;
+    a[i].x=s*re; a[i].y=s*im;
+}
+/* Potential [V] at the nodes of an n[0] x n[1] x n[2] grid with spacing h from node charges
+ * rho [C], open boundaries. */
+static void xf_solve(const std::vector<double>& rho,const int* n,const double* h,std::vector<double>& phi){
+    const int N0=2*n[0], N1=2*n[1], N2=2*n[2], N2h=N2/2+1, M0=N0+1, M1=N1+1, M2=N2+1;
+    const size_t NR=(size_t)N0*N1*N2, NC=(size_t)N0*N1*N2h;
+    std::vector<double> Fc((size_t)M0*M1*M2);
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i<M0;i++){ double x=(i-n[0]-0.5)*h[0];
+        for(int j=0;j<M1;j++){ double y=(j-n[1]-0.5)*h[1];
+            for(int k=0;k<M2;k++) Fc[((size_t)i*M1+j)*M2+k]=xf_F(x,y,(k-n[2]-0.5)*h[2]); } }
+    std::vector<double> G(NR), D(NR,0.0);
+    const double K4=1.0/(4.0*PI*permt), vol=h[0]*h[1]*h[2];
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i<N0;i++) for(int j=0;j<N1;j++) for(int k=0;k<N2;k++){
+        #define XF_FC(a,b,c) Fc[((size_t)(i+(a))*M1+(j+(b)))*M2+(k+(c))]
+        double g=XF_FC(1,1,1)-XF_FC(0,1,1)-XF_FC(1,0,1)+XF_FC(0,0,1)-XF_FC(1,1,0)+XF_FC(0,1,0)+XF_FC(1,0,0)-XF_FC(0,0,0);
+        #undef XF_FC
+        /* monotonic offset (i-n0, j-n1, k-n2) -> FFT order */
+        G[((size_t)((i+n[0])%N0)*N1+(j+n[1])%N1)*N2+(k+n[2])%N2]=K4*g;
+    }
+    for(int i=0;i<n[0];i++) for(int j=0;j<n[1];j++) for(int k=0;k<n[2];k++)
+        D[((size_t)i*N1+j)*N2+k]=rho[((size_t)i*n[1]+j)*n[2]+k]/vol;
+    double *dG,*dD; cufftDoubleComplex *cG,*cD;
+    CK(cudaMalloc(&dG,NR*sizeof(double))); CK(cudaMalloc(&dD,NR*sizeof(double)));
+    CK(cudaMalloc(&cG,NC*sizeof(cufftDoubleComplex))); CK(cudaMalloc(&cD,NC*sizeof(cufftDoubleComplex)));
+    CK(cudaMemcpy(dG,G.data(),NR*sizeof(double),cudaMemcpyHostToDevice));
+    CK(cudaMemcpy(dD,D.data(),NR*sizeof(double),cudaMemcpyHostToDevice));
+    cufftHandle pf,pb;
+    CF(cufftPlan3d(&pf,N0,N1,N2,CUFFT_D2Z)); CF(cufftPlan3d(&pb,N0,N1,N2,CUFFT_Z2D));
+    CF(cufftExecD2Z(pf,dG,cG)); CF(cufftExecD2Z(pf,dD,cD));
+    xf_cmul<<<(unsigned)((NC+255)/256),256>>>(cD,cG,NC,1.0/(double)NR); CKK();
+    CF(cufftExecZ2D(pb,cD,dD));
+    CK(cudaMemcpy(D.data(),dD,NR*sizeof(double),cudaMemcpyDeviceToHost));
+    cufftDestroy(pf); cufftDestroy(pb); cudaFree(dG); cudaFree(dD); cudaFree(cG); cudaFree(cD);
+    phi.assign((size_t)n[0]*n[1]*n[2],0.0);
+    for(int i=0;i<n[0];i++) for(int j=0;j<n[1];j++) for(int k=0;k<n[2];k++)
+        phi[((size_t)i*n[1]+j)*n[2]+k]=D[((size_t)i*N1+j)*N2+k];
+}
+struct XFGrid { int n[3]; double h[3], a[3]; std::vector<float> E; };
+static inline bool xf_in(const XFGrid& g,double x0,double x1,double x2){
+    return fabs(x0)<g.a[0]-1.01*g.h[0] && fabs(x1)<g.a[1]-1.01*g.h[1] && fabs(x2)<g.a[2]-1.01*g.h[2];
+}
+/* Grid of half-widths a, nodes n: deposit the rows of X (rest frame, 3 floats each) that lie
+ * inside it (only those with use[i] if use is given), solve, E' = -grad phi'. held[i] = 1 if
+ * row i was deposited. */
+static void xf_grid(const std::vector<float>& X,const std::vector<char>* use,double qmac,
+                    const double* a,const int* n,XFGrid& g,std::vector<char>* held){
+    for(int d=0;d<3;d++){ g.n[d]=n[d]; g.a[d]=a[d]; g.h[d]=2.0*a[d]/(n[d]-1); }
+    const size_t nn=(size_t)n[0]*n[1]*n[2], m=X.size()/3;
+    std::vector<double> rho(nn,0.0);
+    if(held) held->assign(m,0);
+    for(size_t i=0;i<m;i++){
+        if(use && !(*use)[i]) continue;
+        double x0=X[3*i], x1=X[3*i+1], x2=X[3*i+2];
+        if(!xf_in(g,x0,x1,x2)) continue;
+        if(held) (*held)[i]=1;
+        double u0=(x0+g.a[0])/g.h[0], u1=(x1+g.a[1])/g.h[1], u2=(x2+g.a[2])/g.h[2];
+        int i0=(int)floor(u0), i1=(int)floor(u1), i2=(int)floor(u2);
+        double f0=u0-i0, f1=u1-i1, f2=u2-i2;
+        for(int c=0;c<8;c++){ int d0=(c>>2)&1, d1=(c>>1)&1, d2=c&1;
+            rho[((size_t)(i0+d0)*n[1]+(i1+d1))*n[2]+(i2+d2)]+=qmac*(d0?f0:1.0-f0)*(d1?f1:1.0-f1)*(d2?f2:1.0-f2); }
+    }
+    std::vector<double> phi; xf_solve(rho,n,g.h,phi);
+    g.E.assign(3*nn,0.0f);
+    for(int i=0;i<n[0];i++) for(int j=0;j<n[1];j++) for(int k=0;k<n[2];k++){
+        int ix[3]={i,j,k}; size_t id=((size_t)i*n[1]+j)*n[2]+k;
+        for(int d=0;d<3;d++){
+            int lo=ix[d]>0? ix[d]-1 : 0, hi=ix[d]<n[d]-1? ix[d]+1 : n[d]-1;
+            int jl[3]={i,j,k}, jh[3]={i,j,k}; jl[d]=lo; jh[d]=hi;
+            double pl=phi[((size_t)jl[0]*n[1]+jl[1])*n[2]+jl[2]], ph=phi[((size_t)jh[0]*n[1]+jh[1])*n[2]+jh[2]];
+            g.E[3*id+d]=(float)(-(ph-pl)/((hi-lo)*g.h[d]));
+        }
+    }
+}
+static void xf_interp_host(const XFGrid& g,double x0,double x1,double x2,double* E){   /* trilinear, clipped */
+    double u[3]={(x0+g.a[0])/g.h[0],(x1+g.a[1])/g.h[1],(x2+g.a[2])/g.h[2]}; int i[3]; double f[3];
+    for(int d=0;d<3;d++){ i[d]=(int)floor(u[d]); if(i[d]<0) i[d]=0; if(i[d]>g.n[d]-2) i[d]=g.n[d]-2; f[d]=u[d]-i[d]; }
+    E[0]=E[1]=E[2]=0.0;
+    for(int c=0;c<8;c++){ int d0=(c>>2)&1, d1=(c>>1)&1, d2=c&1;
+        double w=(d0?f[0]:1.0-f[0])*(d1?f[1]:1.0-f[1])*(d2?f[2]:1.0-f[2]);
+        const float* e=&g.E[3*(((size_t)(i[0]+d0)*g.n[1]+(i[1]+d1))*g.n[2]+(i[2]+d2))];
+        E[0]+=w*e[0]; E[1]+=w*e[1]; E[2]+=w*e[2]; }
+}
+/* Eigen-decomposition of a symmetric 3x3 matrix (cyclic Jacobi): A = V diag(w) V^T, columns of V. */
+static void xf_eig3(const double Ain[3][3],double w[3],double V[3][3]){
+    double A[3][3]; for(int i=0;i<3;i++) for(int j=0;j<3;j++){ A[i][j]=Ain[i][j]; V[i][j]=(i==j); }
+    for(int sweep=0;sweep<60;sweep++){
+        double off=A[0][1]*A[0][1]+A[0][2]*A[0][2]+A[1][2]*A[1][2], dg=A[0][0]*A[0][0]+A[1][1]*A[1][1]+A[2][2]*A[2][2];
+        if(off<=1e-30*dg) break;
+        for(int p=0;p<2;p++) for(int q=p+1;q<3;q++){
+            if(A[p][q]==0.0) continue;
+            double th=(A[q][q]-A[p][p])/(2.0*A[p][q]);
+            double t=(th>=0? 1.0:-1.0)/(fabs(th)+sqrt(th*th+1.0)), c=1.0/sqrt(t*t+1.0), s=t*c;
+            double J[3][3]={{1,0,0},{0,1,0},{0,0,1}}; J[p][p]=c; J[q][q]=c; J[p][q]=s; J[q][p]=-s;
+            double T[3][3], B[3][3], W[3][3];
+            for(int i=0;i<3;i++) for(int j=0;j<3;j++){ T[i][j]=0; for(int k=0;k<3;k++) T[i][j]+=A[i][k]*J[k][j]; }
+            for(int i=0;i<3;i++) for(int j=0;j<3;j++){ B[i][j]=0; for(int k=0;k<3;k++) B[i][j]+=J[k][i]*T[k][j]; }
+            for(int i=0;i<3;i++) for(int j=0;j<3;j++){ W[i][j]=0; for(int k=0;k<3;k++) W[i][j]+=V[i][k]*J[k][j]; }
+            for(int i=0;i<3;i++) for(int j=0;j<3;j++){ A[i][j]=B[i][j]; V[i][j]=W[i][j]; }
+        }
+    }
+    for(int i=0;i<3;i++) w[i]=A[i][i];
+}
+static void xfield_load(){
+    if(!g_xmode) return;
+    /* Gauss-Legendre nodes on [0,1]: 6-point rule on XF_NT/6 equal panels */
+    const double xg[6]={-0.9324695142031520278,-0.6612093864662645137,-0.2386191860831969086,
+                         0.2386191860831969086, 0.6612093864662645137, 0.9324695142031520278};
+    const double wg[6]={ 0.1713244923791703450, 0.3607615730481386076, 0.4679139345726910473,
+                         0.4679139345726910473, 0.3607615730481386076, 0.1713244923791703450};
+    double hu[XF_NT], hw[XF_NT]; const int npan=XF_NT/6;
+    for(int p=0;p<npan;p++) for(int k=0;k<6;k++){ hu[6*p+k]=(p+0.5*(xg[k]+1.0))/npan; hw[6*p+k]=0.5*wg[k]/npan; }
+    CK(cudaMemcpyToSymbol(c_xf_u,hu,sizeof(hu))); CK(cudaMemcpyToSymbol(c_xf_w,hw,sizeof(hw)));
+    /* every pass at tau = 0: position S, velocity / c, tau of its crossing (same steps as xsrc_load) */
+    std::vector<float> S[11], B[11], T[11];
+    for(int j=1;j<=10;j++){
+        g_xfrows[j]=0;
+        char fn[512]; snprintf(fn,sizeof(fn),"%s_p%02d_centre.bin",g_xsrc,j);
+        FILE* f=fopen(fn,"rb"); if(!f) continue;
+        int hdr[2]; double hd[2];
+        if(fread(hdr,sizeof(int),2,f)!=2 || fread(hd,sizeof(double),2,f)!=2 || hdr[1]!=6 || hdr[0]<0){
+            fclose(f); printf("FATAL: %s is not a centre dump\n",fn); exit(1); }
+        int n=hdr[0]; std::vector<double> raw((size_t)n*6);
+        if(n>0 && fread(raw.data(),sizeof(double),(size_t)n*6,f)!=(size_t)n*6){ fclose(f); printf("FATAL: %s is truncated\n",fn); exit(1); }
+        fclose(f);
+        double ca=cos(hd[0]), sa=sin(hd[0]);
+        S[j].resize((size_t)3*n); B[j].resize((size_t)3*n); T[j].resize(n);
+        for(int i=0;i<n;i++){
+            const double* r=&raw[(size_t)i*6];
+            double y=r[1], z=r[2], ux=r[3]*ca-r[4]*sa, uy=r[3]*sa+r[4]*ca, uz=r[5];
+            double g=sqrt(1.0+(ux*ux+uy*uy+uz*uz)/(vel_c*vel_c));
+            double bx=ux/(g*vel_c), by=uy/(g*vel_c), bz=uz/(g*vel_c);
+            double tau=vel_c*(r[0]-(j-1)*RF_PERIOD-g_xs_tref);
+            S[j][3*i]=(float)(-y*sa-bx*tau); S[j][3*i+1]=(float)(y*ca-by*tau); S[j][3*i+2]=(float)(z-bz*tau);
+            B[j][3*i]=(float)bx; B[j][3*i+1]=(float)by; B[j][3*i+2]=(float)bz; T[j][i]=(float)tau;
+        }
+        g_xfrows[j]=n;
+    }
+    const int Wst=(int)(T_60/dt);
+    const double qmac=I_PEAK*T_60/((double)g_xninj*Wst), K4=1.0/(4.0*PI*permt);
+    std::vector<float> X[11];
+    for(int j=1;j<=10;j++){
+        int n=g_xfrows[j]; if(n<=0) continue;
+        XFDev& s=g_xfh[j]; memset(&s,0,sizeof(XFDev));
+        double rb[3]={0,0,0}, bs[3]={0,0,0};
+        for(int i=0;i<n;i++) for(int d=0;d<3;d++){ rb[d]+=S[j][3*i+d]; bs[d]+=B[j][3*i+d]; }
+        for(int d=0;d<3;d++){ rb[d]/=n; bs[d]/=n; s.rb[d]=rb[d]; s.bs[d]=bs[d]; }
+        double bn=sqrt(bs[0]*bs[0]+bs[1]*bs[1]+bs[2]*bs[2]);
+        for(int d=0;d<3;d++) s.n1[d]=bs[d]/bn;
+        double e3[3]={-s.n1[0]*s.n1[2],-s.n1[1]*s.n1[2],1.0-s.n1[2]*s.n1[2]}, e3n=sqrt(e3[0]*e3[0]+e3[1]*e3[1]+e3[2]*e3[2]);
+        for(int d=0;d<3;d++) s.e3[d]=e3[d]/e3n;
+        s.e2[0]=s.e3[1]*s.n1[2]-s.e3[2]*s.n1[1]; s.e2[1]=s.e3[2]*s.n1[0]-s.e3[0]*s.n1[2]; s.e2[2]=s.e3[0]*s.n1[1]-s.e3[1]*s.n1[0];
+        s.gam=1.0/sqrt(1.0-bn*bn); s.qK=qmac*(double)n*K4;
+        X[j].resize((size_t)3*n); double cov[3][3]={{0,0,0},{0,0,0},{0,0,0}};
+        for(int i=0;i<n;i++){
+            double d0=S[j][3*i]-rb[0], d1=S[j][3*i+1]-rb[1], d2=S[j][3*i+2]-rb[2];
+            double x[3]={s.gam*(d0*s.n1[0]+d1*s.n1[1]+d2*s.n1[2]), d0*s.e2[0]+d1*s.e2[1]+d2*s.e2[2], d0*s.e3[0]+d1*s.e3[1]+d2*s.e3[2]};
+            for(int a=0;a<3;a++){ X[j][3*i+a]=(float)x[a]; for(int b=0;b<3;b++) cov[a][b]+=x[a]*x[b]; }
+        }
+        for(int a=0;a<3;a++) for(int b=0;b<3;b++) cov[a][b]/=n;
+        if(g_xmode==1){
+            double w[3], V[3][3]; xf_eig3(cov,w,V);
+            for(int a=0;a<3;a++){ s.s2[a]=(float)(2.0*w[a]); for(int b=0;b<3;b++) s.R[3*a+b]=(float)V[b][a]; }
+            printf("  [xsrc] pass %d: xmode=1 Gaussian of all %d records | rest-frame rms sizes %.2f, %.2f, %.2f mm (principal axes) | gamma %.2f\n",
+                   j,n,1e3*sqrt(w[0]),1e3*sqrt(w[1]),1e3*sqrt(w[2]),s.gam);
+        }
+        if(g_xmode==2) s.af[0]=XF_FINE_SIG*sqrt(cov[0][0]);       /* fine grid half-length, finished below */
+    }
+    if(g_xmode==2){
+        for(int j=1;j<=10;j++){
+            int n=g_xfrows[j]; if(n<=0) continue;
+            XFDev& s=g_xfh[j];
+            double af[3]={s.af[0],XF_FINE_TR,XF_FINE_TR}, ac[3]={0,0,0};
+            for(int i=0;i<n;i++) for(int d=0;d<3;d++) ac[d]=fmax(ac[d],fabs((double)X[j][3*i+d]));
+            for(int k=1;k<=10;k++){                     /* ends of every test path that this pass kicks */
+                if(k==j || (k-j)%g_xevery!=0 || g_xfrows[k]<=0) continue;
+                for(int i=0;i<g_xfrows[k];i++){
+                    double b[3]={B[k][3*i],B[k][3*i+1],B[k][3*i+2]}, bm=sqrt(b[0]*b[0]+b[1]*b[1]+b[2]*b[2]);
+                    for(int sg=-1;sg<=1;sg+=2){
+                        double tau=T[k][i]+sg*g_xwin/bm;
+                        double d0=S[k][3*i]+b[0]*tau-(s.rb[0]+s.bs[0]*tau), d1=S[k][3*i+1]+b[1]*tau-(s.rb[1]+s.bs[1]*tau),
+                               d2=S[k][3*i+2]+b[2]*tau-(s.rb[2]+s.bs[2]*tau);
+                        ac[0]=fmax(ac[0],fabs(s.gam*(d0*s.n1[0]+d1*s.n1[1]+d2*s.n1[2])));
+                        ac[1]=fmax(ac[1],fabs(d0*s.e2[0]+d1*s.e2[1]+d2*s.e2[2]));
+                        ac[2]=fmax(ac[2],fabs(d0*s.e3[0]+d1*s.e3[1]+d2*s.e3[2]));
+                    }
+                }
+            }
+            for(int d=0;d<3;d++) ac[d]=fmax(1.05*ac[d],1.05*af[d]);
+            const int nf[3]={XF_FINE0,XF_FINE1,XF_FINE2}, nc[3]={XF_CRS0,XF_CRS1,XF_CRS2};
+            XFGrid fine, crs; std::vector<char> held;
+            xf_grid(X[j],NULL,qmac,af,nf,fine,&held);
+            xf_grid(X[j],NULL,qmac,ac,nc,crs,NULL);
+            size_t nheld=0; for(size_t i=0;i<held.size();i++) nheld+=held[i];
+            if(nheld<(size_t)n){                        /* records outside the fine grid: their field at its nodes */
+                std::vector<char> outside(n); for(int i=0;i<n;i++) outside[i]=!held[i];
+                XFGrid outer; xf_grid(X[j],&outside,qmac,ac,nc,outer,NULL);
+                for(int i=0;i<nf[0];i++) for(int jj=0;jj<nf[1];jj++) for(int k=0;k<nf[2];k++){
+                    double E[3]; xf_interp_host(outer,-fine.a[0]+i*fine.h[0],-fine.a[1]+jj*fine.h[1],-fine.a[2]+k*fine.h[2],E);
+                    size_t id=((size_t)i*nf[1]+jj)*nf[2]+k;
+                    for(int d=0;d<3;d++) fine.E[3*id+d]=(float)((double)fine.E[3*id+d]+E[d]);
+                }
+            }
+            float *dEf,*dEc;
+            CK(cudaMalloc(&dEf,fine.E.size()*sizeof(float))); CK(cudaMemcpy(dEf,fine.E.data(),fine.E.size()*sizeof(float),cudaMemcpyHostToDevice));
+            CK(cudaMalloc(&dEc,crs.E.size()*sizeof(float)));  CK(cudaMemcpy(dEc,crs.E.data(),crs.E.size()*sizeof(float),cudaMemcpyHostToDevice));
+            for(int d=0;d<3;d++){ s.nf[d]=nf[d]; s.nc[d]=nc[d]; s.hf[d]=fine.h[d]; s.hc[d]=crs.h[d]; s.af[d]=fine.a[d]; s.ac[d]=crs.a[d]; }
+            s.Ef=dEf; s.Ec=dEc;
+            printf("  [xsrc] pass %d: xmode=2 Poisson grid of all %d records | fine %dx%dx%d, cells %.3f x %.3f x %.3f mm (rest frame),"
+                   " %.4f of the records | coarse %dx%dx%d, half-widths %.1f x %.1f x %.1f mm\n",
+                   j,n,nf[0],nf[1],nf[2],1e3*fine.h[0],1e3*fine.h[1],1e3*fine.h[2],(double)nheld/n,
+                   nc[0],nc[1],nc[2],1e3*crs.a[0],1e3*crs.a[1],1e3*crs.a[2]);
+        }
+    }
+    printf("[xsrc] xmode %d: %s, %d nodes on each path\n",g_xmode,
+           g_xmode==1? "one rigid 3D Gaussian per pass (all records)" : "rest-frame Poisson grid per pass (all records)",XF_NT);
+}
+/* Upload the field models of every pass except this one (and passes not crossing with it). */
+static void xfield_begin(XKick& x,int pass){
+    std::vector<XFDev> v; int nrec=0;
+    for(int j=1;j<=10;j++) if(j!=pass && (j-pass)%g_xevery==0 && g_xfrows[j]>0){ v.push_back(g_xfh[j]); nrec+=g_xfrows[j]; }
+    x.tshift=(pass-1)*RF_PERIOD+g_xs_tref;
+    if(v.empty()) return;
+    CK(cudaMalloc(&x.xf,v.size()*sizeof(XFDev)));
+    CK(cudaMemcpy(x.xf,v.data(),v.size()*sizeof(XFDev),cudaMemcpyHostToDevice));
+    x.xfn=(int)v.size(); x.xrec=nrec;
+    CK(cudaMalloc(&x.s2,2*sizeof(double))); CK(cudaMemset(x.s2,0,2*sizeof(double)));
+    CK(cudaMalloc(&x.cnt,sizeof(int)));     CK(cudaMemset(x.cnt,0,sizeof(int)));
+}
+/* xmode=1,2 (host part end) */
 
 /* msave= / mload=: one text line per magnet, M1 first. */
 static void mfreeze_write(){
@@ -828,7 +1214,8 @@ static Shot run_shot(CavityHandle h,double* SB,double* SD,double NIt,int n_per_s
                                              d_ex,d_exn,excap,d_exslot,g_xexit,
                                              d_tmid,d_ntmid,d_cen,d_cen_n,cencap,
                                              xk.d,xk.n,h.p.phi_rot,xk.tshift,g_xwin,xk.s2,xk.cnt,
-                                             xk.lin,xk.c[0],xk.c[1],xk.c[2],xk.c[3],xk.c[4],xk.c[5]);
+                                             xk.lin,xk.c[0],xk.c[1],xk.c[2],xk.c[3],xk.c[4],xk.c[5],
+                                             xk.xf,xk.xfn,g_xmode);
         if(step%8==0) env_kernel<<<(nparts+tpb-1)/tpb,tpb>>>(d_p,nparts,d_es2,d_ecnt,NBIN,xlo,xhi);
         if(step%2000==1999){
             CKK(); CK(cudaDeviceSynchronize());
@@ -1032,7 +1419,8 @@ static Shot run_pass2(CavityHandle h,double* SB,double* SD,
                                                d_ex,d_exn,excap,d_exslot,g_xexit,
                                                d_tmid,d_ntmid,d_cen,d_cen_n,cencap,
                                                xk.d,xk.n,h.p.phi_rot,xk.tshift,g_xwin,xk.s2,xk.cnt,
-                                             xk.lin,xk.c[0],xk.c[1],xk.c[2],xk.c[3],xk.c[4],xk.c[5]);
+                                             xk.lin,xk.c[0],xk.c[1],xk.c[2],xk.c[3],xk.c[4],xk.c[5],
+                                             xk.xf,xk.xfn,g_xmode);
         if(step%8==0) env_kernel<<<(n_staged+tpb-1)/tpb,tpb>>>(d_p,n_staged,d_es2b,d_ecntb,NBIN2,xlo2,xhi2);
         if(step%2000==1999){
             CKK(); CK(cudaDeviceSynchronize());
@@ -1436,6 +1824,7 @@ int main(int argc,char**argv){
         else if(!strncmp(argv[a],"xwin=",5))  g_xwin=atof(argv[a]+5);
         else if(!strncmp(argv[a],"xlin=",5))  g_xlin=atoi(argv[a]+5);
         else if(!strncmp(argv[a],"xevery=",7)){ g_xevery=atoi(argv[a]+7); if(g_xevery<1) g_xevery=1; }
+        else if(!strncmp(argv[a],"xmode=",6)) g_xmode=atoi(argv[a]+6);
         else if(!strncmp(argv[a],"ipeak=",6)) I_PEAK=atof(argv[a]+6);
         else if(!strncmp(argv[a],"msave=",6)) g_msave=argv[a]+6;
         else if(!strncmp(argv[a],"mload=",6)) g_mload=argv[a]+6;
@@ -1453,8 +1842,12 @@ int main(int argc,char**argv){
             return 1;
         }
     }
+    if(g_xmode<0 || g_xmode>2){ printf("FATAL: xmode=%d: use 0 (point charges), 1 (Gaussian) or 2 (Poisson grid)\n",g_xmode); return 1; }
+    if(g_xmode && !g_xsrc[0]){ printf("FATAL: xmode=%d sets the field of the xsrc= bunches; it needs xsrc=\n",g_xmode); return 1; }
+    if(g_xmode && g_xlin){ printf("FATAL: xlin=1 fits its lens with the point-charge kick; it is not implemented for xmode=%d\n",g_xmode); return 1; }
     if(setup_geometry(1)) return 1;
     xsrc_load();
+    xfield_load();
     mfreeze_load();
     mtrim_load();
     magnet_field_set_exitwall(g_mexit);

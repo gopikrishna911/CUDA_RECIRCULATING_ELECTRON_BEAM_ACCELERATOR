@@ -1,0 +1,45 @@
+[xsrc] fgx2d: 10 centre dumps | source macroparticle charge 3.841 fC (xninj=250) | up to 5000 sources per pass | path +-333 mm | xmode 2
+  [xsrc] pass 1: 381007 centre records, 381007 used as sources
+  [xsrc] pass 2: 299104 centre records, 299104 used as sources
+  [xsrc] pass 3: 258433 centre records, 258433 used as sources
+  [xsrc] pass 4: 255347 centre records, 255347 used as sources
+  [xsrc] pass 5: 252337 centre records, 252337 used as sources
+  [xsrc] pass 6: 251817 centre records, 251817 used as sources
+  [xsrc] pass 7: 250680 centre records, 250680 used as sources
+  [xsrc] pass 8: 249397 centre records, 249397 used as sources
+  [xsrc] pass 9: 247805 centre records, 247805 used as sources
+  [xsrc] pass 10: 245574 centre records, 245574 used as sources
+  [xsrc] pass 1: xmode=2 Poisson grid of all 381007 records | fine 96x100x100, cells 13.593 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 1587.0 x 349.7 x 26.8 mm
+  [xsrc] pass 2: xmode=2 Poisson grid of all 299104 records | fine 96x100x100, cells 26.783 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 3879.4 x 351.6 x 28.3 mm
+  [xsrc] pass 3: xmode=2 Poisson grid of all 258433 records | fine 96x100x100, cells 33.806 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 5339.7 x 351.7 x 28.3 mm
+  [xsrc] pass 4: xmode=2 Poisson grid of all 255347 records | fine 96x100x100, cells 43.339 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 7313.0 x 353.5 x 28.3 mm
+  [xsrc] pass 5: xmode=2 Poisson grid of all 252337 records | fine 96x100x100, cells 52.429 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 7984.2 x 352.1 x 28.4 mm
+  [xsrc] pass 6: xmode=2 Poisson grid of all 251817 records | fine 96x100x100, cells 62.328 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 9805.7 x 353.9 x 28.3 mm
+  [xsrc] pass 7: xmode=2 Poisson grid of all 250680 records | fine 96x100x100, cells 73.154 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 11673.4 x 351.9 x 28.4 mm
+  [xsrc] pass 8: xmode=2 Poisson grid of all 249397 records | fine 96x100x100, cells 85.445 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 13700.0 x 353.3 x 28.3 mm
+  [xsrc] pass 9: xmode=2 Poisson grid of all 247805 records | fine 96x100x100, cells 98.168 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 16928.3 x 351.0 x 28.4 mm
+  [xsrc] pass 10: xmode=2 Poisson grid of all 245574 records | fine 96x100x100, cells 113.437 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 17674.9 x 352.4 x 28.3 mm
+[xsrc] xmode 2: rest-frame Poisson grid per pass (all records), 192 nodes on each path
+  [xsrc] pass 1: 1551 particles kicked by 2310494 sources of the other passes | rms dz' 1.767 mrad, dy' 0.855 mrad
+  [xsrc] pass 1: 5410687 particles kicked by 2310494 sources of the other passes | rms dz' 2.790 mrad, dy' 1.148 mrad
+  [M1 closure] step 10.00 deg -> bend 190.00 deg | mrf=1 | ext 1.770 ns -> L 497.2 mm -> DERIVED drift 90.0 mm
+  [M1 closure] t2a 3.7746 ns measured, t1b 3.4974 ns est. | budget 2.0374 ns
+  [M1 closure] analytic drift 90.03 mm -> REAL-TRANSIT drift 122.68 mm (1 iter) | rho 98.48 mm | transit 2.0377 ns | bend 189.75 deg
+  [xsrc] pass 2: 4250284 particles kicked by 2392397 sources of the other passes | rms dz' 1.868 mrad, dy' 0.531 mrad
+  [xsrc] pass 3: 3671537 particles kicked by 2433068 sources of the other passes | rms dz' 0.434 mrad, dy' 0.353 mrad
+  [M2 sync] centre-to-centre 9.2574 ns = 0.9944 Trf  (slip -2.01 deg) | t1b actual 3.3947 vs est. 3.4049 ns
+  [xsrc] pass 4: 3625898 particles kicked by 2436154 sources of the other passes | rms dz' 0.832 mrad, dy' 0.268 mrad
+  [M3 sync] centre-to-centre 9.2911 ns = 0.9980 Trf  (slip -0.71 deg) | t1b actual 3.3768 vs est. 3.3775 ns
+  [xsrc] pass 5: 3580678 particles kicked by 2439164 sources of the other passes | rms dz' 0.303 mrad, dy' 0.228 mrad
+  [M4 sync] centre-to-centre 9.2937 ns = 0.9983 Trf  (slip -0.61 deg) | t1b actual 3.3652 vs est. 3.3656 ns
+  [xsrc] pass 6: 3572481 particles kicked by 2439684 sources of the other passes | rms dz' 0.508 mrad, dy' 0.213 mrad
+  [M5 sync] centre-to-centre 9.2960 ns = 0.9986 Trf  (slip -0.52 deg) | t1b actual 3.3590 vs est. 3.3593 ns
+  [xsrc] pass 7: 3548426 particles kicked by 2440821 sources of the other passes | rms dz' 0.246 mrad, dy' 0.224 mrad
+  [M6 sync] centre-to-centre 9.2974 ns = 0.9987 Trf  (slip -0.46 deg) | t1b actual 3.3553 vs est. 3.3556 ns
+  [xsrc] pass 8: 3527341 particles kicked by 2442104 sources of the other passes | rms dz' 0.359 mrad, dy' 0.122 mrad
+  [M7 sync] centre-to-centre 9.2989 ns = 0.9989 Trf  (slip -0.41 deg) | t1b actual 3.3546 vs est. 3.3532 ns
+  [xsrc] pass 9: 3505438 particles kicked by 2443696 sources of the other passes | rms dz' 0.186 mrad, dy' 0.171 mrad
+  [M8 sync] centre-to-centre 9.3019 ns = 0.9992 Trf  (slip -0.29 deg) | t1b actual 3.3512 vs est. 3.3516 ns
+  [xsrc] pass 10: 3471222 particles kicked by 2445927 sources of the other passes | rms dz' 0.235 mrad, dy' 0.092 mrad
+  [M9 sync] centre-to-centre 9.3029 ns = 0.9993 Trf  (slip -0.25 deg) | t1b actual 3.3537 vs est. 3.3504 ns
+  step            E_in[keV]  drift an->used[mm]  rho[mm]  mag x pass   E_out[keV]  cumulative  slip[deg]

@@ -29,7 +29,7 @@ head = r'''
 constexpr double PI=3.14159265358979323846, RF_OMEGA=6.749283e8, RF_FREQ=RF_OMEGA/(2.0*PI), RF_PERIOD=1.0/RF_FREQ;
 constexpr double permt=8.8541878128e-12, vel_c=299792458.0, m_e=9.1093837015e-31, e_chg=1.602176634e-19, dt=1.0e-12;
 static const double I_PEAK=0.96, T_60=(PI/3.0)/RF_OMEGA;
-static const char* g_xsrc=""; static int g_xninj=0, g_xnsrc=20000, g_xevery=1, g_xlin=0; static double g_xwin=0.3333;
+static const char* g_xsrc=""; static int g_xninj=0, g_xnsrc=20000, g_xevery=1, g_xlin=0, g_xmode=0; static double g_xwin=0.3333;
 '''
 main = r'''
 int main(int argc,char** argv){

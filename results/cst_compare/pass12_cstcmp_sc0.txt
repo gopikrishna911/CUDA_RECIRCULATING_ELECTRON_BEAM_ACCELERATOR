@@ -1,0 +1,4 @@
+pass 1 exit (azimuth 0.0): N 369727 (95.35 % of 387750)  KE 958.8 +- 17.8 keV  y_rms 5.08 z_rms 8.48 mm  <y> 0.06 mm  eps_n y 10.89 z 15.05 mm mrad  t 16.960 +- 0.226 ns
+pass 2 exit (azimuth 3.3): N 343988 (88.71 % of 387750)  KE 1930.2 +- 26.9 keV  y_rms 4.73 z_rms 8.57 mm  <y> 0.80 mm  eps_n y 23.73 z 73.31 mm mrad  t 25.793 +- 0.205 ns
+pass 1 centre: N 386826 (99.76 %)  KE 478.9 +- 11.5 keV  y_rms 4.64 z_rms 7.80 mm  eps_n y 10.49 z 10.30  t 13.213 +- 0.231 ns
+pass 2 centre: N 353709 (91.22 %)  KE 1440.3 +- 29.6 keV  y_rms 5.12 z_rms 8.89 mm  eps_n y 24.36 z 75.53  t 22.357 +- 0.211 ns

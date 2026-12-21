@@ -1,0 +1,32 @@
+[xsrc] x248x2d: 10 centre dumps | source macroparticle charge 3.841 fC (xninj=250) | up to 5000 sources per pass | path +-333 mm | xmode 2
+  [xsrc] pass 1: 374440 centre records, 374440 used as sources
+  [xsrc] pass 2: 289582 centre records, 289582 used as sources
+  [xsrc] pass 3: 260668 centre records, 260668 used as sources
+  [xsrc] pass 4: 248591 centre records, 248591 used as sources
+  [xsrc] pass 5: 241382 centre records, 241382 used as sources
+  [xsrc] pass 6: 237285 centre records, 237285 used as sources
+  [xsrc] pass 7: 234526 centre records, 234526 used as sources
+  [xsrc] pass 8: 228557 centre records, 228557 used as sources
+  [xsrc] pass 9: 225060 centre records, 225060 used as sources
+  [xsrc] pass 10: 219621 centre records, 219621 used as sources
+  [xsrc] pass 1: xmode=2 Poisson grid of all 374440 records | fine 96x100x100, cells 12.623 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 1562.3 x 349.6 x 26.3 mm
+  [xsrc] pass 2: xmode=2 Poisson grid of all 289582 records | fine 96x100x100, cells 25.736 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 3805.4 x 350.6 x 28.3 mm
+  [xsrc] pass 3: xmode=2 Poisson grid of all 260668 records | fine 96x100x100, cells 34.523 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 5144.2 x 350.5 x 28.3 mm
+  [xsrc] pass 4: xmode=2 Poisson grid of all 248591 records | fine 96x100x100, cells 44.180 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 6969.2 x 353.0 x 28.3 mm
+  [xsrc] pass 5: xmode=2 Poisson grid of all 241382 records | fine 96x100x100, cells 52.901 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 7836.2 x 352.6 x 28.3 mm
+  [xsrc] pass 6: xmode=2 Poisson grid of all 237285 records | fine 96x100x100, cells 61.375 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 9488.9 x 352.2 x 28.3 mm
+  [xsrc] pass 7: xmode=2 Poisson grid of all 234526 records | fine 96x100x100, cells 69.930 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 11248.0 x 351.3 x 28.3 mm
+  [xsrc] pass 8: xmode=2 Poisson grid of all 228557 records | fine 96x100x100, cells 79.925 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 13005.0 x 351.4 x 28.3 mm
+  [xsrc] pass 9: xmode=2 Poisson grid of all 225060 records | fine 96x100x100, cells 90.206 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 15853.4 x 350.4 x 28.3 mm
+  [xsrc] pass 10: xmode=2 Poisson grid of all 219621 records | fine 96x100x100, cells 102.593 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 16389.0 x 351.1 x 28.4 mm
+[xsrc] xmode 2: rest-frame Poisson grid per pass (all records), 192 nodes on each path
+  [xkicks] pass 1: 93610 test records (every 4 of 374440), 9 source passes | rms dz' 2.7119 mrad -> x248x2d_x2k_p01.bin
+  [xkicks] pass 2: 72396 test records (every 4 of 289582), 9 source passes | rms dz' 1.7814 mrad -> x248x2d_x2k_p02.bin
+  [xkicks] pass 3: 65167 test records (every 4 of 260668), 9 source passes | rms dz' 0.4583 mrad -> x248x2d_x2k_p03.bin
+  [xkicks] pass 4: 62148 test records (every 4 of 248591), 9 source passes | rms dz' 0.7122 mrad -> x248x2d_x2k_p04.bin
+  [xkicks] pass 5: 60346 test records (every 4 of 241382), 9 source passes | rms dz' 0.3781 mrad -> x248x2d_x2k_p05.bin
+  [xkicks] pass 6: 59322 test records (every 4 of 237285), 9 source passes | rms dz' 0.4075 mrad -> x248x2d_x2k_p06.bin
+  [xkicks] pass 7: 58632 test records (every 4 of 234526), 9 source passes | rms dz' 0.2747 mrad -> x248x2d_x2k_p07.bin
+  [xkicks] pass 8: 57140 test records (every 4 of 228557), 9 source passes | rms dz' 0.3071 mrad -> x248x2d_x2k_p08.bin
+  [xkicks] pass 9: 56265 test records (every 4 of 225060), 9 source passes | rms dz' 0.2016 mrad -> x248x2d_x2k_p09.bin
+  [xkicks] pass 10: 54906 test records (every 4 of 219621), 9 source passes | rms dz' 0.2160 mrad -> x248x2d_x2k_p10.bin

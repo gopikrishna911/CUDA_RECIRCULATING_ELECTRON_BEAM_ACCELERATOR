@@ -1,0 +1,32 @@
+[xsrc] prodx2_xon: 10 centre dumps | source macroparticle charge 0.271 fC (xninj=3550) | up to 5000 sources per pass | path +-333 mm | xmode 2
+  [xsrc] pass 1: 5410687 centre records, 5410687 used as sources
+  [xsrc] pass 2: 4250284 centre records, 4250284 used as sources
+  [xsrc] pass 3: 3671537 centre records, 3671537 used as sources
+  [xsrc] pass 4: 3625898 centre records, 3625898 used as sources
+  [xsrc] pass 5: 3580678 centre records, 3580678 used as sources
+  [xsrc] pass 6: 3572481 centre records, 3572481 used as sources
+  [xsrc] pass 7: 3548426 centre records, 3548426 used as sources
+  [xsrc] pass 8: 3527341 centre records, 3527341 used as sources
+  [xsrc] pass 9: 3505438 centre records, 3505438 used as sources
+  [xsrc] pass 10: 3471222 centre records, 3471222 used as sources
+  [xsrc] pass 1: xmode=2 Poisson grid of all 5410687 records | fine 96x100x100, cells 13.594 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 1586.4 x 349.7 x 26.9 mm
+  [xsrc] pass 2: xmode=2 Poisson grid of all 4250284 records | fine 96x100x100, cells 26.785 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 3878.8 x 351.6 x 28.7 mm
+  [xsrc] pass 3: xmode=2 Poisson grid of all 3671537 records | fine 96x100x100, cells 33.807 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 5339.8 x 351.7 x 28.7 mm
+  [xsrc] pass 4: xmode=2 Poisson grid of all 3625898 records | fine 96x100x100, cells 43.326 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 7312.6 x 353.5 x 28.7 mm
+  [xsrc] pass 5: xmode=2 Poisson grid of all 3580678 records | fine 96x100x100, cells 52.408 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 7999.6 x 352.0 x 28.7 mm
+  [xsrc] pass 6: xmode=2 Poisson grid of all 3572481 records | fine 96x100x100, cells 62.298 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 9823.4 x 354.0 x 28.7 mm
+  [xsrc] pass 7: xmode=2 Poisson grid of all 3548426 records | fine 96x100x100, cells 73.148 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 11695.2 x 351.8 x 28.7 mm
+  [xsrc] pass 8: xmode=2 Poisson grid of all 3527341 records | fine 96x100x100, cells 85.381 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 13726.4 x 353.2 x 28.7 mm
+  [xsrc] pass 9: xmode=2 Poisson grid of all 3505438 records | fine 96x100x100, cells 98.136 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 16921.1 x 350.8 x 28.7 mm
+  [xsrc] pass 10: xmode=2 Poisson grid of all 3471222 records | fine 96x100x100, cells 113.473 x 0.505 x 0.505 mm (rest frame), 1.0000 of the records | coarse 128x256x40, half-widths 17670.3 x 352.2 x 28.7 mm
+[xsrc] xmode 2: rest-frame Poisson grid per pass (all records), 192 nodes on each path
+  [xkicks] pass 1: 108214 test records (every 50 of 5410687), 9 source passes | rms dz' 2.7825 mrad -> prodx2_xon_x2k_p01.bin
+  [xkicks] pass 2: 85006 test records (every 50 of 4250284), 9 source passes | rms dz' 1.8643 mrad -> prodx2_xon_x2k_p02.bin
+  [xkicks] pass 3: 73431 test records (every 50 of 3671537), 9 source passes | rms dz' 0.4351 mrad -> prodx2_xon_x2k_p03.bin
+  [xkicks] pass 4: 72518 test records (every 50 of 3625898), 9 source passes | rms dz' 0.8276 mrad -> prodx2_xon_x2k_p04.bin
+  [xkicks] pass 5: 71614 test records (every 50 of 3580678), 9 source passes | rms dz' 0.3044 mrad -> prodx2_xon_x2k_p05.bin
+  [xkicks] pass 6: 71450 test records (every 50 of 3572481), 9 source passes | rms dz' 0.5026 mrad -> prodx2_xon_x2k_p06.bin
+  [xkicks] pass 7: 70969 test records (every 50 of 3548426), 9 source passes | rms dz' 0.2469 mrad -> prodx2_xon_x2k_p07.bin
+  [xkicks] pass 8: 70547 test records (every 50 of 3527341), 9 source passes | rms dz' 0.3551 mrad -> prodx2_xon_x2k_p08.bin
+  [xkicks] pass 9: 70109 test records (every 50 of 3505438), 9 source passes | rms dz' 0.1874 mrad -> prodx2_xon_x2k_p09.bin
+  [xkicks] pass 10: 69425 test records (every 50 of 3471222), 9 source passes | rms dz' 0.2327 mrad -> prodx2_xon_x2k_p10.bin

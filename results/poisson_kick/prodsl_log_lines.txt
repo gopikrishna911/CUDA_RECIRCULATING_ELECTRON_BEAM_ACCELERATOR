@@ -1,0 +1,34 @@
+[xsrc] fgsld: 10 centre dumps | source macroparticle charge 3.841 fC (xninj=250) | up to 5000 sources per pass | path +-333 mm
+  [xsrc] pass 1: 381007 centre records, 5000 used as sources
+  [xsrc] pass 2: 299502 centre records, 5000 used as sources
+  [xsrc] pass 3: 259158 centre records, 5000 used as sources
+  [xsrc] pass 4: 256077 centre records, 5000 used as sources
+  [xsrc] pass 5: 253097 centre records, 5000 used as sources
+  [xsrc] pass 6: 252562 centre records, 5000 used as sources
+  [xsrc] pass 7: 251356 centre records, 5000 used as sources
+  [xsrc] pass 8: 250042 centre records, 5000 used as sources
+  [xsrc] pass 9: 248459 centre records, 5000 used as sources
+  [xsrc] pass 10: 246207 centre records, 5000 used as sources
+  [xsrc] pass 1: 1551 particles kicked by 45000 sources of the other passes | rms dz' 1.779 mrad, dy' 0.853 mrad
+  [xsrc] pass 1: 5410687 particles kicked by 45000 sources of the other passes | rms dz' 2.796 mrad, dy' 1.142 mrad
+  [M1 closure] step 10.00 deg -> bend 190.00 deg | mrf=1 | ext 1.770 ns -> L 497.2 mm -> DERIVED drift 90.0 mm
+  [M1 closure] t2a 3.7745 ns measured, t1b 3.4974 ns est. | budget 2.0375 ns
+  [M1 closure] analytic drift 90.03 mm -> REAL-TRANSIT drift 122.68 mm (1 iter) | rho 98.48 mm | transit 2.0378 ns | bend 189.75 deg
+  [xsrc] pass 2: 4250911 particles kicked by 45000 sources of the other passes | rms dz' 1.854 mrad, dy' 0.530 mrad
+  [xsrc] pass 3: 3671826 particles kicked by 45000 sources of the other passes | rms dz' 0.438 mrad, dy' 0.360 mrad
+  [M2 sync] centre-to-centre 9.2577 ns = 0.9944 Trf  (slip -2.00 deg) | t1b actual 3.3948 vs est. 3.4049 ns
+  [xsrc] pass 4: 3625758 particles kicked by 45000 sources of the other passes | rms dz' 0.830 mrad, dy' 0.267 mrad
+  [M3 sync] centre-to-centre 9.2911 ns = 0.9980 Trf  (slip -0.71 deg) | t1b actual 3.3768 vs est. 3.3775 ns
+  [xsrc] pass 5: 3580513 particles kicked by 45000 sources of the other passes | rms dz' 0.305 mrad, dy' 0.230 mrad
+  [M4 sync] centre-to-centre 9.2937 ns = 0.9983 Trf  (slip -0.61 deg) | t1b actual 3.3652 vs est. 3.3656 ns
+  [xsrc] pass 6: 3572078 particles kicked by 45000 sources of the other passes | rms dz' 0.504 mrad, dy' 0.214 mrad
+  [M5 sync] centre-to-centre 9.2960 ns = 0.9986 Trf  (slip -0.52 deg) | t1b actual 3.3590 vs est. 3.3593 ns
+  [xsrc] pass 7: 3548068 particles kicked by 45000 sources of the other passes | rms dz' 0.247 mrad, dy' 0.225 mrad
+  [M6 sync] centre-to-centre 9.2974 ns = 0.9987 Trf  (slip -0.47 deg) | t1b actual 3.3553 vs est. 3.3556 ns
+  [xsrc] pass 8: 3527163 particles kicked by 45000 sources of the other passes | rms dz' 0.358 mrad, dy' 0.127 mrad
+  [M7 sync] centre-to-centre 9.2988 ns = 0.9989 Trf  (slip -0.41 deg) | t1b actual 3.3546 vs est. 3.3532 ns
+  [xsrc] pass 9: 3505232 particles kicked by 45000 sources of the other passes | rms dz' 0.187 mrad, dy' 0.170 mrad
+  [M8 sync] centre-to-centre 9.3018 ns = 0.9992 Trf  (slip -0.29 deg) | t1b actual 3.3512 vs est. 3.3516 ns
+  [xsrc] pass 10: 3470392 particles kicked by 45000 sources of the other passes | rms dz' 0.236 mrad, dy' 0.094 mrad
+  [M9 sync] centre-to-centre 9.3029 ns = 0.9993 Trf  (slip -0.25 deg) | t1b actual 3.3537 vs est. 3.3504 ns
+  step            E_in[keV]  drift an->used[mm]  rho[mm]  mag x pass   E_out[keV]  cumulative  slip[deg]
