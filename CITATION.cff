@@ -13,7 +13,7 @@ version: "1.0.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23760493"
-    description: "Zenodo record: field grids, cavity field, run logs and a snapshot of this repository"
+    description: "Zenodo record: field grids, cavity field and run logs"
 keywords:
   - beam dynamics
   - CUDA
@@ -22,7 +22,7 @@ keywords:
   - field maps
 preferred-citation:
   type: article
-  title: "Beam dynamics and design study of a coaxial-cavity electron accelerator"
+  title: "Design and Beam Dynamics Study of a Multipass Coaxial Cavity Electron Accelerator"
   authors:
     - given-names: Gopi
       family-names: Krishna

@@ -171,7 +171,7 @@ such as `prodn`, `prodf` and `x248` belong to the earlier CST-map study kept for
 
 If you use this code, please cite the article and the software (`CITATION.cff`):
 
-G. Krishna, P. Jain and A. Dhavale, "Beam dynamics and design study of a coaxial-cavity electron accelerator",
+G. Krishna, P. Jain and A. Dhavale, "Design and Beam Dynamics Study of a Multipass Coaxial Cavity Electron Accelerator",
 submitted to Physical Review Accelerators and Beams.
 
 ## License
